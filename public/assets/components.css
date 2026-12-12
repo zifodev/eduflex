@@ -129,3 +129,27 @@ a.tile b { font: 700 1.05rem var(--display); }
 a.tile span.d { color: var(--ink-soft); font-size: .9rem; }
 .welcome { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 1rem; }
 .welcome .today { margin: 0; }
+
+/* Course page: a banner, a contents menu on the left and the sections on the right (like Moodle, but simpler) */
+.coursehero { background: linear-gradient(135deg, #1d4ed8, #4338ca); color: #fff; border-radius: 14px; padding: 1.1rem 1.4rem 1.2rem; margin: -.4rem 0 1.2rem; position: relative; overflow: hidden; }
+.coursehero::after { content: ""; position: absolute; right: -2.5rem; top: -3rem; width: 11rem; height: 11rem; border-radius: 50%; background: rgba(255,255,255,.1); }
+.coursehero a.backlink { color: #dbe6ff; text-decoration: none; }
+.coursehero h1 { color: #fff; margin: .2rem 0 .1rem; }
+.coursehero .lead, .coursehero #about { color: #e3eaff; margin: .2rem 0 0; }
+.coursehero .button.secondary { background: #fff; color: #1d4ed8; border-color: #fff; margin-top: .6rem; }
+.toc { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.toc .tochead { width: 100%; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+.toc a { text-decoration: none; font-weight: 700; padding: .4rem .8rem; border-radius: 999px; background: var(--highlight); color: var(--action-dark); }
+.toc a:hover { background: var(--action); color: #fff; }
+.coursemain > div[id$="Box"] { margin-bottom: 1.6rem; scroll-margin-top: 1rem; }
+.coursemain h2 { font-size: 1.25rem; }
+@media (min-width: 62rem) {
+  .sheet.withtoc { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); column-gap: 1.6rem; align-items: start; }
+  .sheet.withtoc .coursehero { grid-column: 1 / -1; }
+  .sheet.withtoc .toc { grid-column: 1; grid-row: 2; flex-direction: column; flex-wrap: nowrap; position: sticky; top: 1rem; background: #f4f7ff; border: 1px solid var(--rule); border-radius: 14px; padding: .8rem; gap: .2rem; margin: 0; }
+  .sheet.withtoc .toc a { background: transparent; border-radius: 8px; }
+  .sheet.withtoc .toc a:hover { background: var(--highlight); color: var(--action-dark); }
+  .sheet.withtoc .coursemain { grid-column: 2; grid-row: 2; min-width: 0; }
+}
+body.admin .coursehero { display: none; }
+.tutlist li { border-width: 1px; border-radius: 12px; }
