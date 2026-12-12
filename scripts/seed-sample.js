@@ -4,7 +4,7 @@
 // Sample accounts get random passwords nobody knows; the admin can give them new ones on the Sample data page.
 // Any problem here is logged and skipped, so it can never stop a deploy.
 import { getPool } from '../lib/db.js';
-import { loadSampleData, linkRealAccounts, addSamplePortal } from '../lib/sample-load.js';
+import { loadSampleData, linkRealAccounts, addSamplePortal, fillEmptyCourses } from '../lib/sample-load.js';
 
 export async function seedOnce(pool) {
   const marker = async t => { await pool.query(`create table if not exists private.${t} (done_at timestamptz not null default now())`); return (await pool.query(`select count(*)::int n from private.${t}`)).rows[0].n > 0; };
@@ -14,7 +14,7 @@ export async function seedOnce(pool) {
   const s = { user_id: admin.id, aal: 'aal2' };
   if (!(await marker('sample_autoload'))) {
     const { counts } = await loadSampleData(s);
-    await mark('sample_autoload'); await marker('sample_autoload_real'); await mark('sample_autoload_real'); await marker('sample_autoload_portal'); await mark('sample_autoload_portal');
+    await mark('sample_autoload'); await marker('sample_autoload_real'); await mark('sample_autoload_real'); await marker('sample_autoload_portal'); await mark('sample_autoload_portal'); await marker('sample_autoload_fill'); await mark('sample_autoload_fill');
     return 'added ' + JSON.stringify(counts);
   }
   // Sites filled by an earlier version: add the newer parts once, if the sample courses are still there.
@@ -22,6 +22,7 @@ export async function seedOnce(pool) {
   const done = [];
   if (c.n && !(await marker('sample_autoload_real'))) { done.push('real accounts linked ' + JSON.stringify(await linkRealAccounts(s))); await mark('sample_autoload_real'); }
   if (c.n && !(await marker('sample_autoload_portal'))) { done.push('portal added ' + JSON.stringify(await addSamplePortal(s))); await mark('sample_autoload_portal'); }
+  if (c.n && !(await marker('sample_autoload_fill'))) { done.push('empty real courses filled ' + JSON.stringify(await fillEmptyCourses(s))); await mark('sample_autoload_fill'); }
   return done.length ? 'already added once; ' + done.join('; ') : 'already added once, skipping';
 }
 

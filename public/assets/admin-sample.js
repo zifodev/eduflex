@@ -21,6 +21,15 @@
   }
   (async () => {
     if (!(await requireSignIn(['home']))) return;
+    $('#fill').addEventListener('click', async () => {
+      if (!confirm('Add starter tutorials, lectures, links, assignments and a quiz to every course that still has empty sections? Sections that already have content are left alone.')) return;
+      const b = $('#fill'); b.disabled = true; b.textContent = 'Filling…';
+      const r = await api('/api/admin/sample-data/fill', {});
+      b.disabled = false; b.textContent = 'Fill empty courses';
+      if (!r.ok) return show(r.data.error || 'That didn’t work. Nothing was added. Please try again.');
+      const f = r.data.filled;
+      show(f.courses ? `Filled ${f.courses} course${f.courses === 1 ? '' : 's'}: ${f.tutorials} tutorials, ${f.lectures} lectures, ${f.assignments} assignments and ${f.quizzes} quizzes.` : 'Every course already has content. Nothing to fill.', true);
+    });
     $('#passwords').addEventListener('click', async () => {
       if (!confirm('Give every sample tutor and student a new password? Old sample passwords stop working.')) return;
       const b = $('#passwords'); b.disabled = true; b.textContent = 'Making passwords…';
