@@ -110,3 +110,20 @@ body.admin.shell .badge { white-space: nowrap; }
 body.admin.shell .filters label { display: grid; gap: .3rem; align-content: end; font-weight: 700; }
 body.admin.shell .filters input, body.admin.shell .filters select { margin: 0; }
 body.admin.shell td.pick, body.admin.shell th.pick { min-width: 0; width: 2.4rem; }
+
+/* Dashboard additions: card headers with a button, the "due soon" list, and the warning KPI */
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.cardhead h2 { margin: 0; }
+button.small { padding: .35rem .75rem; font-size: .85rem; }
+.spark.teal i { background: #6366f1; }
+.kpi.warnk b { color: #b45309; }
+.kpi.warnk { background: linear-gradient(180deg, #fff7ed, #fff); border-color: #fed7aa; }
+.duelist { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.duelist a { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .75rem; align-items: center; padding: .55rem .6rem; border: 1px solid var(--rule); border-radius: 12px; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.duelist a:hover, .duelist a:focus-visible { border-color: #93c5fd; box-shadow: 0 4px 14px -8px rgba(30, 64, 175, .4); }
+.duelist .dt { display: grid; place-items: center; text-align: center; background: #eef2ff; color: #3730a3; border-radius: 10px; padding: .35rem .2rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+.duelist .dt b { font-size: .95rem; text-transform: none; letter-spacing: 0; }
+.duelist .dm { display: grid; gap: .15rem; min-width: 0; }
+.duelist .dm > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duelist .bt { display: block; height: .4rem; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.duelist .bt i { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #16a34a); }

@@ -25,6 +25,13 @@
   const fmt = t => new Date(t).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
+  // Builds a CSV file in the browser and downloads it. Cells that start with = + - @ get a ' in front so a spreadsheet won't run them as formulas.
+  function downloadCsv(name, rows) {
+    const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const blob = new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
   window.renderAdminDashboard = async function (d) {
     const r = await api('/api/admin/overview');
     if (!r.ok) { $('#attention').innerHTML = `<li class="bad">${esc(r.data.error || 'The dashboard numbers couldn’t load. Please refresh.')}</li>`; return; }
@@ -64,7 +71,32 @@
     const sum = o.activity.reduce((a, x) => a + x.n, 0); $('#sparkNote').textContent = sum ? `${plural(sum, 'change', 'changes')} in the last 14 days.` : 'No changes in the last 14 days.';
 
     // Coverage table
-    $('#coverage').innerHTML = o.per_course.length ? o.per_course.map(c => `<tr><td><a href="/admin/course.html?id=${encodeURIComponent(c.id)}">${esc(c.code)}</a></td><td class="${c.tutors ? '' : 'bad'}">${c.tutors}</td><td>${c.tutorials}</td><td>${c.assignments}</td><td>${c.quizzes}</td></tr>`).join('') : '<tr><td colspan="5">No courses yet.</td></tr>';
+    $('#coverage').innerHTML = o.per_course.length ? o.per_course.map(c => `<tr><td><a href="/admin/course.html?id=${encodeURIComponent(c.id)}">${esc(c.code)}</a> <span class="soft">${esc(c.name)}</span></td><td>${c.students}</td><td class="${c.tutors ? '' : 'bad'}">${c.tutors}</td><td>${c.tutorials}</td><td>${c.assignments}</td><td>${c.quizzes}</td></tr>`).join('') : '<tr><td colspan="6">No courses yet.</td></tr>';
+    $('#courseCsv').onclick = () => downloadCsv('eduflex-courses.csv', [['Code', 'Name', 'Trimester', 'Students', 'Tutors', 'Tutorials', 'Assignments', 'Quizzes'], ...o.per_course.map(c => [c.code, c.name, c.trimester, c.students, c.tutors, c.tutorials, c.assignments, c.quizzes])]);
+
+    // Students who may need help
+    const risk = o.at_risk || [];
+    $('#kRisk').textContent = risk.length;
+    $('#risk').innerHTML = risk.length ? risk.slice(0, 8).map(r => `<tr><td><b>${esc(r.full_name)}</b><br><span class="soft">${esc(r.student_number || r.email)}</span></td><td class="${r.missed ? 'bad' : ''}">${r.missed}</td><td class="${r.quiz_pct != null && r.quiz_pct < 50 ? 'bad' : ''}">${r.quiz_pct == null ? '–' : r.quiz_pct + '%'}</td></tr>`).join('')
+      + (risk.length > 8 ? `<tr><td colspan="3" class="soft">and ${risk.length - 8} more. Download the CSV for the full list.</td></tr>` : '')
+      : '<tr><td colspan="3">Nobody right now. Everyone is keeping up.</td></tr>';
+    $('#riskCsv').onclick = () => downloadCsv('eduflex-students-needing-help.csv', [['Name', 'Email', 'Student number', 'Missed deadlines', 'Quiz average %'], ...risk.map(r => [r.full_name, r.email, r.student_number || '', r.missed, r.quiz_pct ?? ''])]);
+    if (risk.length) items.push(['warn', `${plural(risk.length, 'student may', 'students may')} need help`, '<a href="#riskH">See who</a>']);
+    $('#attention').innerHTML = items.length ? items.map(([c, t, a]) => `<li class="${c}"><span>${t}</span>${a}</li>`).join('') : '<li class="ok"><span>All good. Nothing needs your attention.</span></li>';
+
+    // Due soon, with a hand-in progress bar
+    const due = o.upcoming || [];
+    $('#due').innerHTML = due.length ? due.map(u => {
+      const pct = u.enrolled ? Math.round(100 * u.done / u.enrolled) : 0;
+      return `<li><a href="${u.kind === 'quiz' ? '/admin/quiz.html?id=' : '/admin/assignment.html?id='}${encodeURIComponent(u.id)}"><span class="dt"><b>${new Date(u.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}</b>${u.kind === 'quiz' ? 'Quiz' : 'Due'}</span>
+        <span class="dm"><b>${esc(u.title)}</b><span class="soft">${esc(u.code)} · ${u.done} of ${u.enrolled} done</span><span class="bt"><i style="width:${pct}%"></i></span></span></a></li>`;
+    }).join('') : '<li class="soft">Nothing due in the next two weeks.</li>';
+
+    // People signing in each day
+    const lm = Math.max(1, ...(o.logins || []).map(a => a.n));
+    $('#logins').innerHTML = (o.logins || []).map(a => `<i title="${a.day}: ${a.n}" style="height:${Math.max(4, Math.round(100 * a.n / lm))}%"></i>`).join('');
+    const today = (o.logins || []).at(-1)?.n || 0, peak = Math.max(0, ...(o.logins || []).map(a => a.n));
+    $('#loginNote').textContent = `${plural(today, 'person', 'people')} signed in today. Busiest day: ${peak}.`;
   };
 
   // ----- the list pages: /admin/content.html?type=tutorial|assignment|quiz -----

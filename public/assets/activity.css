@@ -1,0 +1,25 @@
+/* Banner at the top of a tutorial, assignment or quiz page. One colour per kind, so students can tell at a glance what they are looking at. */
+.actihero { position: relative; overflow: hidden; color: #fff; border-radius: 16px; padding: 1.1rem 1.4rem 1.35rem; margin: -.4rem 0 1.4rem;
+  background: linear-gradient(135deg, #1d4ed8, #4338ca); box-shadow: 0 14px 30px -20px rgba(30, 41, 99, .8); }
+.actihero.k-tutorial { background: linear-gradient(135deg, #0f766e, #0e7490 60%, #1d4ed8); }
+.actihero.k-assignment { background: linear-gradient(135deg, #1d4ed8, #4338ca); }
+.actihero.k-quiz { background: linear-gradient(135deg, #6d28d9, #a21caf); }
+.actihero::after { content: ""; position: absolute; right: -3rem; top: -3.5rem; width: 12rem; height: 12rem; border-radius: 50%; background: rgba(255, 255, 255, .1); pointer-events: none; }
+.actihero::before { content: ""; position: absolute; right: 5rem; bottom: -5rem; width: 9rem; height: 9rem; border-radius: 50%; background: rgba(255, 255, 255, .06); pointer-events: none; }
+.actihero > * { position: relative; z-index: 1; }
+.actihero a.backlink { display: inline-block; color: #e0e7ff; text-decoration: none; font-weight: 700; margin-bottom: .5rem; }
+.actihero a.backlink:hover, .actihero a.backlink:focus-visible { color: #fff; text-decoration: underline; }
+.actihero .kind { display: block; width: max-content; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+  padding: .15rem .65rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.actihero h1 { color: #fff; margin: .45rem 0 .2rem; }
+.actihero .lead { color: rgba(255, 255, 255, .88); margin: 0; }
+.actihero a { color: #fff; }
+
+/* Softer, rounder cards below the banner */
+.afacts > *, .abrief, .handin, .markbox, .qstage, .player .step, .tsummary { border-radius: 14px; }
+.afacts > * { box-shadow: 0 6px 16px -12px rgba(30, 41, 99, .45); }
+.abrief { box-shadow: 0 6px 16px -14px rgba(30, 41, 99, .4); line-height: 1.6; }
+.handin { box-shadow: 0 10px 24px -18px rgba(29, 78, 216, .55); }
+.tsummary { background: #f0fdfa; border: 1px solid #99f6e4; padding: .8rem 1rem; }
+@media (max-width: 40rem) { .actihero { padding: 1rem 1rem 1.15rem; border-radius: 12px; } }
+@media (prefers-reduced-motion: no-preference) { .actihero { animation: heroIn .35s ease-out; } @keyframes heroIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } } }

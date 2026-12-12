@@ -188,7 +188,9 @@ const pageInit = {
     const d = await requireSignIn(['home']); if (!d) return;
     $('#role').textContent = { student: 'Student', instructor: 'Tutor', admin: 'Administrator' }[d.me.role];
     if (panel === 'admin') {
-      if (window.renderAdminDashboard) window.renderAdminDashboard(d);
+      // The dashboard script may still be loading on a fast connection, so wait for it if needed.
+      const draw = () => window.renderAdminDashboard && window.renderAdminDashboard(d);
+      if (window.renderAdminDashboard) draw(); else if (document.readyState === 'complete') setTimeout(draw); else addEventListener('load', draw, { once: true });
       $('#people').textContent = d.counts.people; $('#courseCount').textContent = d.counts.courses; $('#enrolments').textContent = d.counts.enrolments;
       $('#recent').innerHTML = d.recent.length ? d.recent.map(a => `<tr><td>${new Date(a.created_at).toLocaleString()}</td><td>${esc(a.actor || 'Set-up script')}</td><td>${esc(a.action)} in ${esc(a.target_table)}</td></tr>`).join('')
         : '<tr><td colspan="3">Nothing yet. Changes made in the admin panel will be listed here.</td></tr>';

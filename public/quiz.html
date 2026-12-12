@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz – EduFlex</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/activity.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
 </head>
 <body data-page="quiz">
 <header class="top"><a class="brand" href="/home.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
 <main>
   <section class="sheet wide" aria-labelledby="t">
-    <a class="backlink" id="back" href="/home.html">← Back</a>
-    <h1 id="t">Loading…</h1>
-    <p class="lead" id="sub"></p>
+    <header class="actihero k-quiz">
+      <a class="backlink" id="back" href="/home.html">← Back</a>
+      <span class="kind" aria-hidden="true">✅ Quiz</span>
+      <h1 id="t">Loading…</h1>
+      <p class="lead" id="sub"></p>
+    </header>
     <div id="msg" class="msg" role="status" tabindex="-1"></div>
 
     <section id="take" hidden aria-label="The quiz">

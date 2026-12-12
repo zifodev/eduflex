@@ -854,6 +854,13 @@ check('a student cannot load sample data', r.status === 403 || r.status === 401)
 const beforeSample = (await q('select count(*)::int n from profiles')).rows[0].n;
 r = await call('A', 'POST', '/api/admin/sample-data?panel=admin');
 check('admin loads sample data', r.status === 200 && r.data.counts.tutors === 6 && r.data.counts.students === 36 && r.data.counts.courses === 9 && r.data.accounts.length === 42);
+check('sample data adds hand-ins, marks, quiz tries and sign-ins', r.data.counts.handins > 50 && r.data.counts.attempts > 30 && (await q(`select count(*)::int n from marks m join profiles p on p.id = m.student_id where p.email like '%@sample.eduflex.test'`)).rows[0].n > 20 && (await q(`select count(*)::int n from login_attempts where email like '%@sample.eduflex.test'`)).rows[0].n > 30);
+{ const ov = await call('A', 'GET', '/api/admin/overview?panel=admin');
+  check('dashboard lists students who may need help', ov.status === 200 && Array.isArray(ov.data.at_risk) && ov.data.at_risk.length > 0 && ov.data.at_risk.every(x => x.missed > 0 || x.quiz_pct < 50));
+  check('dashboard lists work due soon with hand-in counts', Array.isArray(ov.data.upcoming) && ov.data.upcoming.length > 0 && ov.data.upcoming.every(u => u.done <= u.enrolled));
+  check('dashboard shows 14 days of sign-ins', ov.data.logins.length === 14 && ov.data.logins.some(d => d.n > 0));
+  const tv = await call('T5', 'GET', '/api/admin/overview?panel=admin');
+  check('tutor cannot read the admin dashboard', tv.status === 401 || tv.status === 403); }
 const sd = r.data;
 check('sample people are in the database', (await q("select count(*)::int n from profiles where email like '%@sample.eduflex.test'")).rows[0].n === 42 && (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample + 42);
 check('every sample course has tutorials, work, a quiz and class links', (await q("select count(*)::int n from courses c where c.trimester = 'T1 2027 (sample)' and (select count(*) from tutorials where course_id=c.id) = 3 and (select count(*) from assignments where course_id=c.id) = 2 and (select count(*) from quizzes where course_id=c.id) = 1 and (select count(*) from materials where course_id=c.id and link_url is not null) = 3 and exists (select 1 from course_instructors where course_id=c.id)")).rows[0].n === 9);
@@ -871,6 +878,7 @@ check('sample data shows as loaded', r.data.loaded === true && r.data.people ===
 r = await call('A', 'POST', '/api/admin/sample-data/remove?panel=admin');
 check('admin removes sample data', r.status === 200 && r.data.courses === 9 && r.data.people === 42);
 check('removal leaves the real data alone', (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample && (await q("select count(*)::int n from courses where trimester = 'T1 2027 (sample)'")).rows[0].n === 0);
+check('removal clears sample sign-ins', (await q("select count(*)::int n from login_attempts where email like '%@sample.eduflex.test'")).rows[0].n === 0);
 r = await call('SS2', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
 check('a removed sample account cannot sign in', r.status !== 200);
 for (const p of ['/admin/sample.html', '/assets/admin-sample.js']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }

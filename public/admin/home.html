@@ -40,6 +40,7 @@
       <a class="kpi" href="/admin/content.html?type=tutorial"><b id="kTut">–</b><span>tutorials live</span></a>
       <a class="kpi" href="/admin/content.html?type=assignment"><b id="kAsg">–</b><span>assignments live</span></a>
       <a class="kpi" href="/admin/content.html?type=quiz"><b id="kQuiz">–</b><span>quizzes live</span></a>
+      <a class="kpi warnk" href="#riskH"><b id="kRisk">–</b><span>may need help</span></a>
       <div class="kpi" hidden><b id="people">–</b><span>people</span></div>
     </div>
 
@@ -54,21 +55,40 @@
       </section>
     </div>
 
+    <div class="cols">
+      <section class="card" aria-labelledby="riskH">
+        <div class="cardhead"><h2 id="riskH">Students who may need help</h2><button class="quiet small" type="button" id="riskCsv">Download CSV</button></div>
+        <p class="hint">Missed a deadline with nothing handed in, or scoring under 50% in quizzes.</p>
+        <div class="tablewrap"><table class="mini"><thead><tr><th>Student</th><th>Missed</th><th>Quiz avg</th></tr></thead><tbody id="risk"></tbody></table></div>
+      </section>
+      <section class="card" aria-labelledby="dueH">
+        <h2 id="dueH">Due in the next 14 days</h2>
+        <p class="hint">How many students in the class have handed in or done the quiz so far.</p>
+        <ul id="due" class="duelist"></ul>
+      </section>
+    </div>
+
     <div class="cols three">
       <section class="card" aria-labelledby="roleH">
         <h2 id="roleH">Who uses EduFlex</h2>
         <div class="donut-wrap"><div id="donut" class="donut" role="img" aria-label="People by role"></div><ul id="donutKey" class="key2"></ul></div>
+      </section>
+      <section class="card" aria-labelledby="logH">
+        <h2 id="logH">People signing in, last 14 days</h2>
+        <div id="logins" class="spark teal" role="img" aria-label="People who signed in each day"></div>
+        <p class="hint" id="loginNote"></p>
       </section>
       <section class="card" aria-labelledby="actH">
         <h2 id="actH">Admin activity, last 14 days</h2>
         <div id="spark" class="spark" role="img" aria-label="Changes made each day"></div>
         <p class="hint" id="sparkNote"></p>
       </section>
-      <section class="card" aria-labelledby="cH2">
-        <h2 id="cH2">Content by course</h2>
-        <div class="tablewrap"><table class="mini"><thead><tr><th>Course</th><th title="Tutors">T</th><th title="Tutorials">Tut</th><th title="Assignments">Asg</th><th title="Quizzes">Quiz</th></tr></thead><tbody id="coverage"></tbody></table></div>
-      </section>
     </div>
+
+    <section class="card" aria-labelledby="cH2">
+      <div class="cardhead"><h2 id="cH2">Content by course</h2><button class="quiet small" type="button" id="courseCsv">Download CSV</button></div>
+      <div class="tablewrap"><table class="mini"><thead><tr><th>Course</th><th>Students</th><th>Tutors</th><th>Tutorials</th><th>Assignments</th><th>Quizzes</th></tr></thead><tbody id="coverage"></tbody></table></div>
+    </section>
 
     <section class="card" aria-labelledby="recH">
       <h2 id="recH">Latest changes</h2>
