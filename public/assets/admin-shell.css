@@ -59,3 +59,54 @@ table.mini { font-size: .85rem; } table.mini th, table.mini td { padding: .4rem 
 .cf { grid-template-columns: 1.2fr 1fr 1.2fr; }
 .who { display: flex; align-items: center; gap: .6rem; }
 @media (max-width: 40rem) { .cf { grid-template-columns: 1fr; } }
+
+/* ---- People, Courses and course pages (same look as the dashboard) ---- */
+body.admin.shell main > .sheet.wide { width: min(100%, 78rem); margin: 0; padding: 1.6rem 1.8rem 1.8rem; border-radius: 16px; box-shadow: var(--shadow); }
+body.admin.shell main > .sheet h1 { margin-bottom: .2rem; }
+body.admin.shell main > .sheet > h2 { margin: 1.6rem 0 .7rem; font-size: 1.2rem; }
+body.admin.shell .lead { max-width: 46rem; }
+body.admin.shell .backlink { display: inline-block; margin-bottom: .4rem; font-weight: 700; text-decoration: none; }
+body.admin.shell .stats { grid-template-columns: repeat(auto-fit, minmax(9rem, 12rem)); margin: 1rem 0; }
+body.admin.shell .stat { background: #fff; border-radius: 14px; box-shadow: var(--shadow); }
+body.admin.shell .stat b { font-size: 1.9rem; }
+body.admin.shell .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 1rem; }
+body.admin.shell .panel { background: #f4f8f7; border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0; }
+body.admin.shell .panel h2 { margin-top: 0; font-size: 1.15rem; }
+body.admin.shell .filters { align-items: end; background: #f4f8f7; border: 1px solid var(--rule); border-radius: 14px; padding: .8rem 1rem; }
+body.admin.shell .filters label { margin: 0; }
+body.admin.shell .tablewrap { border: 1px solid var(--rule); border-radius: 14px; }
+body.admin.shell table { font-size: .93rem; }
+body.admin.shell thead th { white-space: nowrap; background: #f4f8f7; }
+body.admin.shell tbody tr:last-child td { border-bottom: 0; }
+body.admin.shell tbody tr:hover { background: #f8fbfa; }
+body.admin.shell td:first-child { min-width: 11rem; }
+body.admin.shell td:first-child b { white-space: nowrap; }
+body.admin.shell td { vertical-align: middle; }
+body.admin.shell td:nth-child(5) { white-space: nowrap; color: var(--ink-soft); }
+body.admin.shell .rowacts { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+body.admin.shell td.rowacts { display: table-cell; text-align: right; }
+body.admin.shell .rowacts .quiet { border: 1.5px solid var(--rule); border-radius: 8px; padding: .28rem .65rem; font-size: .85rem; background: #fff; text-decoration: none; }
+body.admin.shell .rowacts .quiet:hover { border-color: var(--action); }
+body.admin.shell .pager { padding: .2rem .2rem 0; }
+
+/* Course cards: a grid with a coloured top stripe, like the course cards students see */
+body.admin.shell .admincourses { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1rem; padding: 0; margin: 1rem 0; list-style: none; }
+body.admin.shell .admincourses > li { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 1.2rem 1.2rem 1rem; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+body.admin.shell .admincourses > li::before { content: ""; position: absolute; inset: 0 0 auto 0; height: .45rem; background: linear-gradient(90deg, #14b8a6, #0f766e); }
+body.admin.shell .admincourses > li:nth-child(4n+2)::before { background: linear-gradient(90deg, #6366f1, #4338ca); }
+body.admin.shell .admincourses > li:nth-child(4n+3)::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+body.admin.shell .admincourses > li:nth-child(4n+4)::before { background: linear-gradient(90deg, #ec4899, #be185d); }
+body.admin.shell .admincourses .code { font: 800 1.1rem/1.3 var(--display); }
+body.admin.shell .admincourses .meta { color: var(--ink-soft); font-size: .9rem; margin-top: .15rem; }
+body.admin.shell .admincourses .tutors { margin-top: .7rem; }
+body.admin.shell .admincourses .cardacts { margin-top: auto; padding-top: .9rem; }
+body.admin.shell .admincourses .cardacts .button { padding: .5rem .9rem; font-size: .92rem; }
+body.admin.shell .admincourses .rowacts .quiet { padding: .22rem .6rem; }
+body.admin.shell details { margin-top: 1rem; }
+@media (max-width: 40rem) { body.admin.shell .admincourses { grid-template-columns: 1fr; } body.admin.shell main > .sheet.wide { padding: 1.2rem 1rem; } }
+body.admin.shell main { grid-template-columns: minmax(0, 1fr); }
+body.admin.shell main > .sheet.wide { min-width: 0; }
+body.admin.shell .badge { white-space: nowrap; }
+body.admin.shell .filters label { display: grid; gap: .3rem; align-content: end; font-weight: 700; }
+body.admin.shell .filters input, body.admin.shell .filters select { margin: 0; }
+body.admin.shell td.pick, body.admin.shell th.pick { min-width: 0; width: 2.4rem; }
