@@ -1,0 +1,73 @@
+/* Step 6: tutorials (course lists, the step-by-step player, and the editor). */
+.sechead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.sechead h2 { margin-bottom: .6rem; }
+.tutlist { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; gap: .55rem; }
+.tutlist li { background: #fff; border: 2px solid var(--rule); border-radius: 8px; padding: .8rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.tutlist li.weekhead { background: none; border: 0; padding: .6rem 0 0; font: 700 .8rem var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+.tutlist li.empty { display: block; border-style: dashed; color: var(--ink-soft); }
+.tutlist .title { font-weight: 700; overflow-wrap: anywhere; }
+.tutlist .meta { color: var(--ink-soft); font-size: .9rem; }
+.tutlist .tacts { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: end; }
+.tutlist .tacts .button { padding: .55rem 1rem; }
+@media (max-width: 34rem) { .tutlist li { flex-direction: column; align-items: stretch; } .tutlist .tacts { justify-content: start; } }
+
+.previewnote { background: #fff1cc; border-radius: 6px; padding: .6rem .8rem; margin: .8rem 0; }
+.tsummary { margin: -.8rem 0 1.2rem; max-width: 40em; }
+.player { display: grid; gap: 1rem; }
+.tprog { display: grid; grid-template-columns: 1fr auto; gap: .8rem; align-items: center; font-weight: 700; }
+.tprog .bar { height: .7rem; background: #e3e9f6; border-radius: 999px; overflow: hidden; }
+.tprog .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--action), var(--ok)); border-radius: 999px; transition: width .35s ease; }
+.tdots { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.tdots button { width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; background: #fff; color: var(--ink-soft); box-shadow: inset 0 0 0 2px var(--rule); font-size: .9rem; }
+.tdots button:hover { background: var(--highlight); }
+.tdots button.seen { background: #e7f5ee; color: var(--ok); box-shadow: inset 0 0 0 2px #b9e2cd; }
+.tdots button.here { background: var(--action); color: #fff; box-shadow: none; }
+.tstep { background: #fff; border: 2px solid var(--rule); border-radius: 10px; padding: 1.3rem 1.4rem; display: grid; gap: .6rem; }
+.tstep:focus { outline: none; border-color: var(--action); }
+.tstep h2 { margin: 0; font-size: 1.45rem; }
+.tkind { margin: 0; font: 700 .78rem var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+.tkind.activity { color: #7a4b00; }
+.tcontent { max-width: 40em; font-size: 1.05rem; }
+.tcontent p { margin: 0 0 .8rem; }
+.tcontent ul, .tprompt ul { margin: 0 0 .8rem; padding-left: 1.3rem; }
+.tcontent li { margin-bottom: .3rem; }
+.timage { max-width: 100%; height: auto; border-radius: 8px; border: 2px solid var(--rule); }
+.tvideo { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; }
+.tvideo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tactivity { background: #fffaf0; border: 2px dashed #f0c96b; border-radius: 8px; padding: 1rem; display: grid; gap: .6rem; }
+.tprompt { font-weight: 700; font-size: 1.05rem; }
+.tprompt p { margin: 0 0 .5rem; }
+.tactivity textarea { width: 100%; border-color: #e5cf9a; }
+.tsave { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.tsave .saved { color: var(--ink-soft); font-size: .9rem; }
+.tnav { display: flex; justify-content: space-between; gap: .8rem; }
+.tnav .next { min-width: 9rem; }
+.tdone { background: #e7f5ee; border: 2px solid #b9e2cd; border-radius: 10px; padding: 1.4rem; text-align: center; }
+.tdone:focus { outline: none; }
+.tdone .big { font: 800 1.5rem/1.2 var(--display); margin: 0 0 .3rem; color: var(--ok); }
+.tdone .actions { justify-content: center; }
+
+.tform { gap: 1rem; }
+.tform input, .tform textarea, .tform select { width: 100%; }
+.tform h2 { margin-bottom: 0; }
+.twocol { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 34rem) { .twocol { grid-template-columns: 1fr; } }
+.stepcards { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.stepcard { background: #fff; border: 2px solid var(--rule); border-left: 6px solid var(--action); border-radius: 8px; padding: .9rem 1rem 1rem; display: grid; gap: .8rem; }
+.stepcard.activity { border-left-color: #e0a526; }
+.stepcard .cardtop { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.stepcard h3 { margin: 0; font: 700 1rem var(--display); display: flex; align-items: center; gap: .5rem; }
+.stepcard .num { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--action); color: #fff; font-size: .9rem; }
+.stepcard.activity .num { background: #e0a526; color: var(--ink); }
+.stepcard details summary { margin: 0; font-size: .95rem; color: var(--action); }
+.mediafields { display: grid; gap: .8rem; margin-top: .6rem; }
+.savebar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: .6rem; padding: .8rem; margin: .4rem -.8rem 0; background: var(--paper); border-top: 2px solid var(--rule); border-radius: 0 0 6px 6px; }
+.savebar .danger { margin-left: auto; }
+.previewbox { border-color: var(--action); }
+.previewbox:focus { outline: none; }
+.previewbox .cardtop { display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap; }
+.previewbox h2 { margin: 0; }
+.classprog td { vertical-align: top; }
+.classprog details summary { margin: 0 0 .2rem; font-weight: 400; color: var(--action); }
+.classprog .answer { white-space: pre-wrap; margin: .2rem 0; background: var(--paper); padding: .4rem .6rem; border-radius: 6px; }
+.classprog .meta { color: var(--ink-soft); font-size: .88rem; }

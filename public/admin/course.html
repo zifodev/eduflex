@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course – EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
+</head>
+<body data-page="course" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html">Overview</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html" aria-current="page">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" href="/admin/courses.html">← All courses</a>
+    <h1 id="t">Course</h1>
+    <p class="lead" id="sub"></p>
+    <p class="courseacts"><a id="gradeBtn" class="button secondary" href="#" hidden>Gradebook</a></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+
+    <div class="tabs" role="tablist" aria-label="Course sections">
+      <button type="button" role="tab" id="tab-students" aria-controls="students" aria-selected="true">Students <span class="count" id="nStudents">0</span></button>
+      <button type="button" role="tab" id="tab-files" aria-controls="files" aria-selected="false" tabindex="-1">Files and links <span class="count" id="nFiles">0</span></button>
+      <button type="button" role="tab" id="tab-tutorials" aria-controls="tutorials" aria-selected="false" tabindex="-1">Tutorials <span class="count" id="nTuts">0</span></button>
+      <button type="button" role="tab" id="tab-assignments" aria-controls="assignments" aria-selected="false" tabindex="-1">Assignments <span class="count" id="nAsgs">0</span></button>
+      <button type="button" role="tab" id="tab-quizzes" aria-controls="quizzes" aria-selected="false" tabindex="-1">Quizzes <span class="count" id="nQuizzes">0</span></button>
+    </div>
+
+    <!-- Students -->
+    <div id="students" role="tabpanel" aria-labelledby="tab-students">
+      <div class="actions">
+        <button type="button" id="openAddOne">Add a student</button>
+        <button type="button" class="secondary" id="openCsv">Add from a CSV file</button>
+        <button type="button" class="secondary" id="downloadList">Download class list</button>
+      </div>
+
+      <div id="addOne" class="panel" hidden>
+        <h2>Add a student</h2>
+        <label>Search by name, email or student number <input id="findBox" type="search" autocomplete="off" maxlength="100" placeholder="Type at least 2 letters"></label>
+        <ul id="found" class="found" aria-live="polite"></ul>
+        <p class="hint">Only active students who aren’t in this class yet are shown. To add a new student, first add them on the <a href="/admin/people.html">People</a> page.</p>
+      </div>
+
+      <div id="csvBox" class="panel" hidden>
+        <h2>Add students from a CSV file</h2>
+        <p>Use a file with a column called <b>email</b> or <b>student_number</b> (or both). The students must already have accounts. Nothing changes until you press the add button after the check.</p>
+        <p><button type="button" class="quiet" id="csvTemplate">Download a blank template</button></p>
+        <label>Choose the CSV file <input type="file" id="csvFile" accept=".csv,text/csv"></label>
+        <div id="csvCheck" hidden>
+          <p id="csvSummary" class="summary"></p>
+          <div class="tablewrap"><table><thead><tr><th>Row</th><th>Email</th><th>Student number</th><th>Name</th><th>Result</th></tr></thead><tbody id="csvRows"></tbody></table></div>
+          <div class="actions"><button type="button" id="csvSave">Add students</button><button type="button" class="secondary" id="csvCancel">Cancel</button></div>
+        </div>
+      </div>
+
+      <div class="listbar">
+        <label class="grow">Find in this class <input id="filterBox" type="search" autocomplete="off" maxlength="100"></label>
+        <button type="button" class="danger" id="removeSel" disabled>Remove selected</button>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th class="pick"><input type="checkbox" id="pickAll" aria-label="Select all shown students"></th><th>Name</th><th>Email</th><th>Student number</th><th>Added</th></tr></thead>
+        <tbody id="classList"><tr><td colspan="5">Loading…</td></tr></tbody>
+      </table></div>
+      <details id="importsBox" hidden><summary>Recent CSV files</summary><ul id="imports" class="plain"></ul></details>
+    </div>
+
+    <!-- Files and links -->
+    <div id="files" role="tabpanel" aria-labelledby="tab-files" hidden>
+      <form id="addFile" class="panel" novalidate>
+        <h2>Add a file or link</h2>
+        <div class="msg" role="alert" tabindex="-1"></div>
+        <fieldset class="kind"><legend>What are you adding?</legend>
+          <label class="check"><input type="radio" name="kind" value="file" checked> A file from this computer</label>
+          <label class="check"><input type="radio" name="kind" value="link"> A web link (for example a video or article)</label>
+        </fieldset>
+        <label class="forFile">File <span class="hint" id="fileHint">PDF, Word, PowerPoint, Excel, images, text, zip, MP4 or MP3, up to 25 MB.</span><input type="file" name="file"></label>
+        <label class="forLink" hidden>Web address <input name="link_url" type="url" maxlength="1000" placeholder="https://"></label>
+        <label>Title <span class="hint">Students see this. For example “Week 1 slides”.</span><input name="title" required maxlength="200" autocomplete="off"></label>
+        <label>Description <span class="hint">Optional.</span><textarea name="description" rows="2" maxlength="2000"></textarea></label>
+        <label class="check"><input type="checkbox" name="is_published" checked> Students can see it now <span class="hint">Untick to keep it hidden until you’re ready. Tutors always see it.</span></label>
+        <div id="upProgress" hidden><progress max="100" value="0"></progress> <span class="hint" id="upText">Uploading…</span></div>
+        <div class="dlgbuttons"><button type="submit">Add to course</button></div>
+      </form>
+      <p id="noStorage" class="msg" hidden>File storage isn’t switched on yet, so only web links can be added for now.</p>
+      <ul id="fileList" class="courses admincourses files"><li>Loading…</li></ul>
+    </div>
+    <!-- Tutorials -->
+    <div id="tutorials" role="tabpanel" aria-labelledby="tab-tutorials" hidden>
+      <div class="actions"><a id="newTut" class="button" href="#" hidden>New tutorial</a></div>
+      <ul id="tutList" class="tutlist"><li>Loading…</li></ul>
+    </div>
+    <!-- Assignments -->
+    <div id="assignments" role="tabpanel" aria-labelledby="tab-assignments" hidden>
+      <div class="actions"><a id="newAsg" class="button" href="#" hidden>New assignment</a></div>
+      <ul id="asgList" class="tutlist"><li>Loading…</li></ul>
+    </div>
+    <!-- Quizzes -->
+    <div id="quizzes" role="tabpanel" aria-labelledby="tab-quizzes" hidden>
+      <div class="actions"><a id="newQuiz" class="button" href="#" hidden>New quiz</a></div>
+      <ul id="quizList" class="tutlist"><li>Loading…</li></ul>
+    </div>
+  </section>
+</main>
+
+<dialog id="fileDlg" aria-labelledby="fileT">
+  <form method="dialog" id="fileForm" novalidate>
+    <h2 id="fileT">Edit</h2>
+    <div class="msg" role="alert" tabindex="-1"></div>
+    <input type="hidden" name="id">
+    <label>Title <input name="title" required maxlength="200" autocomplete="off"></label>
+    <label>Description <textarea name="description" rows="3" maxlength="2000"></textarea></label>
+    <label class="check"><input type="checkbox" name="is_published"> Students can see it</label>
+    <div class="dlgbuttons"><button type="submit" value="save">Save</button><button type="button" class="secondary close">Cancel</button></div>
+  </form>
+</dialog>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+<script src="/assets/blob-upload.js" defer></script>
+<script src="/assets/admin-course.js" defer></script>
+<script src="/assets/tutorials.js" defer></script>
+<script src="/assets/assignments.js" defer></script>
+<script src="/assets/quizzes.js" defer></script>
+</body>
+</html>

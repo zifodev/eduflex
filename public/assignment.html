@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment – EduFlex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css">
+</head>
+<body data-page="assignment">
+<header class="top"><a class="brand" href="/home.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" id="back" href="/home.html">← Back</a>
+    <h1 id="t">Loading…</h1>
+    <p class="lead" id="sub"></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <div id="view" hidden>
+      <div class="staffbar" id="staffBar" hidden><a class="button secondary" id="editLink" href="#">Edit assignment</a><span id="draftNote" class="badge off" hidden>Draft: students can’t see it yet</span></div>
+      <div class="afacts" id="facts"></div>
+      <h2>What to do</h2>
+      <div class="abrief" id="brief"></div>
+
+      <section id="handin" class="handin" hidden aria-labelledby="handT">
+        <h2 id="handT">Your work</h2>
+        <p class="handstate" id="handState"></p>
+        <form id="handForm" class="handform" novalidate>
+          <label>Link to your work <span class="hint">Share your Google Drive, OneDrive or GitHub link so your tutor can open it, then paste it here.</span>
+            <input name="url" type="url" inputmode="url" maxlength="1000" placeholder="https://" autocomplete="off" required></label>
+          <button type="submit" id="handBtn">Hand in</button>
+        </form>
+        <p id="handClosed" class="hint" hidden>This course is archived, so hand-ins are closed.</p>
+        <details id="history" hidden><summary>Everything you handed in</summary><ul id="historyList"></ul></details>
+      </section>
+
+      <section id="markBox" class="markbox" hidden aria-labelledby="markT">
+        <h2 id="markT">Your mark</h2>
+        <p class="markbig" id="markBig"></p>
+        <p class="hint" id="markWhen"></p>
+        <div class="feedback" id="feedback"></div>
+      </section>
+
+      <section id="marking" hidden aria-labelledby="markingT">
+        <div class="sechead"><h2 id="markingT">Hand-ins and marking</h2>
+          <div class="actions"><button type="button" id="release" hidden>Release marks</button><button type="button" class="secondary" id="hideAll" hidden>Hide marks from students</button><button type="button" class="secondary" id="download">Download marks (CSV)</button></div></div>
+        <p class="hint">Type a mark and press Save (or Enter). New marks stay hidden from students until you press Release, so you can mark everyone first.</p>
+        <div class="marksum" id="classSum"></div>
+        <div class="tablewrap"><table class="marktable"><thead><tr><th>Student</th><th>Their work</th><th>Mark</th><th>Feedback</th><th></th></tr></thead>
+          <tbody id="markList"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+        <details id="leftBox" hidden><summary>Marks for students no longer in this course</summary><ul id="leftList" class="plain"></ul></details>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/assignments.js" defer></script>
+</body>
+</html>

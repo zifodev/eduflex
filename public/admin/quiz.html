@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz – EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
+</head>
+<body data-page="quiz" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html">Overview</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html" aria-current="page">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" id="back" href="/admin/courses.html">← Back</a>
+    <h1 id="t">Loading…</h1>
+    <p class="lead" id="sub"></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+
+    <section id="take" hidden aria-label="The quiz">
+      <div id="stage" class="qstage" tabindex="-1"></div>
+      <section id="reviewBox" class="qreview" hidden aria-labelledby="revT">
+        <h2 id="revT">Your answers</h2>
+        <p class="hint">Green is the right answer. Your answer is marked.</p>
+        <ol id="reviewList" class="qreviewlist"></ol>
+      </section>
+    </section>
+
+    <div class="staffbar" id="staffBar" hidden><a class="button secondary" id="editLink" href="#">Edit quiz</a><a class="button secondary" id="gradeLink" href="#">Gradebook</a><span id="draftNote" class="badge off" hidden>Draft: students can’t see it yet</span></div>
+    <div class="afacts" id="facts" hidden></div>
+    <details id="answersBox" class="qanswers" hidden><summary>Questions and right answers</summary><ol id="answersList" class="qreviewlist plainnum"></ol></details>
+    <section id="results" hidden aria-labelledby="resT">
+      <div class="sechead"><h2 id="resT">Results</h2><div class="actions"><button type="button" class="secondary" id="download">Download results (CSV)</button></div></div>
+      <p class="hint">Each question is worth 1 mark. If a student does the quiz more than once, their best score counts.</p>
+      <div class="marksum" id="resultSum"></div>
+      <div class="tablewrap"><table class="marktable"><thead><tr><th>Student</th><th>Status</th><th>Best score</th><th>Tries</th><th>Time taken</th><th></th></tr></thead>
+        <tbody id="resultList"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+      <section id="statBox" hidden aria-labelledby="statT">
+        <h2 id="statT">How the class did on each question</h2>
+        <p class="hint">A low bar can mean the question was hard or unclear, or the topic needs more teaching.</p>
+        <ol id="statList" class="qstats"></ol>
+      </section>
+    </section>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/quizzes.js" defer></script>
+</body>
+</html>

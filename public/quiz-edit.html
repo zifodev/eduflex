@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz – EduFlex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
+</head>
+<body data-page="quiz-edit">
+<header class="top"><a class="brand" href="/home.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" id="back" href="/home.html">← Back</a>
+    <h1 id="t">New quiz</h1>
+    <p class="lead"><span id="sub"></span> <span id="state" class="badge off">Draft: only staff can see it</span></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <form id="qform" class="tform" novalidate hidden onsubmit="return false">
+      <label>Quiz title <input name="title" required maxlength="200" autocomplete="off" placeholder="For example: Week 3 quiz – HTML basics"></label>
+      <label>Instructions <span class="hint">Optional. Students see this before they start.</span>
+        <textarea name="instructions" rows="3" maxlength="5000" placeholder="For example: Answer all 10 questions. You can use your notes."></textarea></label>
+      <div class="threecol">
+        <label>Opens <span class="hint">Sydney time</span><input name="opens_at" type="datetime-local" required></label>
+        <label>Closes <span class="hint">Sydney time</span><input name="closes_at" type="datetime-local" required></label>
+        <label>Time limit (minutes) <span class="hint">Leave blank for no limit</span><input name="time_limit_minutes" type="number" min="1" max="300" step="1" inputmode="numeric"></label>
+      </div>
+      <div class="sechead"><h2>Questions (<span id="qcount">0</span>)</h2></div>
+      <p class="hint">Every question is multiple choice with 2 to 4 answers and is worth 1 mark. Students see the questions in this order.</p>
+      <p id="lockedNote" class="previewnote" hidden></p>
+      <ol id="qlist" class="stepcards"></ol>
+      <p><button type="button" class="secondary" id="addQ">+ Add a question</button></p>
+      <div class="savebar" id="bar">
+        <a class="button secondary" id="viewLink" href="#" hidden>Results</a>
+        <button type="button" class="secondary" id="saveDraft">Save draft</button>
+        <button type="button" id="publish">Publish to students</button>
+        <button type="button" id="saveLive" hidden>Save changes</button>
+        <button type="button" class="secondary" id="unpublish" hidden>Unpublish</button>
+        <button type="button" class="danger" id="remove" hidden>Delete quiz</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/quizzes.js" defer></script>
+</body>
+</html>

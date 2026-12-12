@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course – EduFlex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
+</head>
+<body data-page="course">
+<header class="top"><a class="brand" href="/home.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" href="/home.html">← My courses</a>
+    <h1 id="t">Loading…</h1>
+    <p class="lead" id="sub"></p>
+    <p id="about" hidden></p>
+    <p class="courseacts"><a id="gradeBtn" class="button secondary" href="#" hidden>My grades</a></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <div id="asgBox" hidden>
+      <div class="sechead"><h2>Assignments</h2><a id="newAsg" class="button" href="#" hidden>New assignment</a></div>
+      <ul id="asgList" class="tutlist"><li>Loading…</li></ul>
+    </div>
+    <div id="quizBox" hidden>
+      <div class="sechead"><h2>Quizzes</h2><a id="newQuiz" class="button" href="#" hidden>New quiz</a></div>
+      <ul id="quizList" class="tutlist"><li>Loading…</li></ul>
+    </div>
+    <div id="tutBox" hidden>
+      <div class="sechead"><h2>Tutorials</h2><a id="newTut" class="button" href="#" hidden>New tutorial</a></div>
+      <ul id="tutList" class="tutlist"><li>Loading…</li></ul>
+    </div>
+    <h2>Files and links</h2>
+    <ul id="materials" class="matlist"><li>Loading…</li></ul>
+    <div id="classBox" hidden>
+      <h2>Your class (<span id="nClass">0</span>)</h2>
+      <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Student number</th></tr></thead><tbody id="classList"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/tutorials.js" defer></script>
+<script src="/assets/assignments.js" defer></script>
+<script src="/assets/quizzes.js" defer></script>
+</body>
+</html>

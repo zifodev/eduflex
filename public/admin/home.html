@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduFlex admin dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css">
+</head>
+<body data-page="home" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html" aria-current="page">Dashboard</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="dash" aria-labelledby="t">
+    <div class="dash-head">
+      <div><h1 id="t">Hi, <span data-name></span></h1><p class="lead">This is your control room. Create accounts, courses and everything students need from here.</p></div>
+      <div class="who"><div class="avatar" aria-hidden="true"></div><span id="role" class="role"></span></div>
+    </div>
+
+    <h2 class="sr">Create something</h2>
+    <div class="create" role="group" aria-label="Create something">
+      <a class="mk" href="/admin/people.html?add=student"><span class="mi" aria-hidden="true">🎓</span><b>Add a student</b><span class="d">Choose their ID and password</span></a>
+      <a class="mk" href="/admin/people.html?add=tutor"><span class="mi" aria-hidden="true">🧑‍🏫</span><b>Add a tutor</b><span class="d">Choose their ID and password</span></a>
+      <a class="mk" href="/admin/courses.html?new=1"><span class="mi" aria-hidden="true">📚</span><b>New course</b><span class="d">Then add tutors and students</span></a>
+      <button class="mk" type="button" data-make="tutorial"><span class="mi" aria-hidden="true">🧭</span><b>New tutorial</b><span class="d">Step-by-step lesson</span></button>
+      <button class="mk" type="button" data-make="assignment"><span class="mi" aria-hidden="true">📝</span><b>New assignment</b><span class="d">Brief, deadline and marks</span></button>
+      <button class="mk" type="button" data-make="quiz"><span class="mi" aria-hidden="true">✅</span><b>New quiz</b><span class="d">Multiple choice, auto-marked</span></button>
+    </div>
+
+    <div class="kpis" aria-live="polite">
+      <a class="kpi" href="/admin/people.html?role=student"><b id="kStudents">–</b><span>students</span></a>
+      <a class="kpi" href="/admin/people.html?role=tutor"><b id="kTutors">–</b><span>tutors</span></a>
+      <a class="kpi" href="/admin/courses.html"><b id="courseCount">–</b><span>courses</span></a>
+      <div class="kpi"><b id="enrolments">–</b><span>enrolments</span></div>
+      <a class="kpi" href="/admin/content.html?type=tutorial"><b id="kTut">–</b><span>tutorials live</span></a>
+      <a class="kpi" href="/admin/content.html?type=assignment"><b id="kAsg">–</b><span>assignments live</span></a>
+      <a class="kpi" href="/admin/content.html?type=quiz"><b id="kQuiz">–</b><span>quizzes live</span></a>
+      <div class="kpi" hidden><b id="people">–</b><span>people</span></div>
+    </div>
+
+    <div class="cols">
+      <section class="card" aria-labelledby="attH">
+        <h2 id="attH">Needs your attention</h2>
+        <ul id="attention" class="attn"><li class="ok">Loading…</li></ul>
+      </section>
+      <section class="card" aria-labelledby="chH">
+        <h2 id="chH">Students in each course</h2>
+        <div id="courseBars" class="bars"></div>
+      </section>
+    </div>
+
+    <div class="cols three">
+      <section class="card" aria-labelledby="roleH">
+        <h2 id="roleH">Who uses EduFlex</h2>
+        <div class="donut-wrap"><div id="donut" class="donut" role="img" aria-label="People by role"></div><ul id="donutKey" class="key2"></ul></div>
+      </section>
+      <section class="card" aria-labelledby="actH">
+        <h2 id="actH">Admin activity, last 14 days</h2>
+        <div id="spark" class="spark" role="img" aria-label="Changes made each day"></div>
+        <p class="hint" id="sparkNote"></p>
+      </section>
+      <section class="card" aria-labelledby="cH2">
+        <h2 id="cH2">Content by course</h2>
+        <div class="tablewrap"><table class="mini"><thead><tr><th>Course</th><th title="Tutors">T</th><th title="Tutorials">Tut</th><th title="Assignments">Asg</th><th title="Quizzes">Quiz</th></tr></thead><tbody id="coverage"></tbody></table></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="recH">
+      <h2 id="recH">Latest changes</h2>
+      <div class="tablewrap"><table><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </section>
+  </section>
+</main>
+
+<dialog id="makeDlg" aria-labelledby="makeT">
+  <form method="dialog" id="makeForm">
+    <h2 id="makeT">Which course is it for?</h2>
+    <label>Course <select id="makeCourse" required></select></label>
+    <p class="hint">Tutorials, assignments and quizzes belong to one course. You can keep them hidden as a draft until they are ready.</p>
+    <div class="dlgbuttons"><button type="submit">Continue</button><button type="button" class="secondary" id="makeCancel">Cancel</button></div>
+  </form>
+</dialog>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+<script src="/assets/admin-dashboard.js" defer></script>
+</body>
+</html>

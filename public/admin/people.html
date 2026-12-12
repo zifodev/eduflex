@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People – EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css">
+</head>
+<body data-page="people" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html">Overview</a>
+  <a href="/admin/people.html" aria-current="page">People</a>
+  <a href="/admin/courses.html">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <h1 id="t">People</h1>
+    <p class="lead">You make every tutor and student account here and choose their first password. Give each person their email and password yourself. They can change the password later if they want to.</p>
+    <div class="stats">
+      <div class="stat"><b id="nStudents">–</b>students</div>
+      <div class="stat"><b id="nTutors">–</b>tutors</div>
+      <div class="stat"><b id="nAdmins">–</b>admins</div>
+    </div>
+    <div class="actions">
+      <button type="button" id="openAdd">Add one person</button>
+      <button type="button" id="openCsv" class="secondary">Add many from a CSV file</button>
+    </div>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+
+    <section id="csvPanel" class="panel" hidden aria-labelledby="csvT">
+      <h2 id="csvT">Add many people from a CSV file</h2>
+      <ol class="steps">
+        <li><a href="#" id="template" download="eduflex-people-template.csv">Download the template</a> and open it in Excel or Google Sheets.</li>
+        <li>Put one person on each row: <b>full_name</b>, <b>email</b>, <b>role</b> (student or tutor), <b>student_number</b> (students only, optional) and <b>password</b>.</li>
+        <li>Leave a password empty and EduFlex makes a strong one for that person. You can download all the passwords at the end.</li>
+        <li>Save it as CSV, then choose the file below. Nothing is added until you press the Add button.</li>
+      </ol>
+      <label for="csvFile">CSV file <input id="csvFile" type="file" accept=".csv,text/csv"></label>
+      <div id="csvPreview"></div>
+    </section>
+
+    <h2>Everyone</h2>
+    <form id="filters" class="filters" role="search">
+      <label>Search <input name="q" type="search" placeholder="Name, email or student number" autocomplete="off"></label>
+      <label>Role <select name="role"><option value="">Everyone</option><option value="student">Students</option><option value="tutor">Tutors</option></select></label>
+      <label>Status <select name="status"><option value="">Any</option><option value="active">Active</option><option value="off">Switched off</option><option value="locked">Locked</option></select></label>
+    </form>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last signed in</th><th><span class="sr">Actions</span></th></tr></thead>
+      <tbody id="list"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table></div>
+    <div class="pager"><button type="button" class="quiet" id="prev">← Previous</button><span id="pageInfo"></span><button type="button" class="quiet" id="next">Next →</button></div>
+  </section>
+</main>
+
+<dialog id="addDlg" aria-labelledby="addT">
+  <form method="dialog" id="addForm" novalidate>
+    <h2 id="addT">Add one person</h2>
+    <div class="msg" role="alert" tabindex="-1"></div>
+    <label>Role <select name="role" required><option value="student">Student</option><option value="tutor">Tutor</option></select></label>
+    <label>Full name <input name="full_name" required maxlength="120" autocomplete="off"></label>
+    <label>Email <span class="hint">They sign in with this.</span><input name="email" type="email" required autocomplete="off"></label>
+    <label class="forStudent">Student number <span class="hint">Optional.</span><input name="student_number" maxlength="40" autocomplete="off"></label>
+    <label>First password <span class="hint">At least 12 characters, with a letter and a number. You give this to them.</span>
+      <div class="pwrow"><input name="password" required minlength="12" autocomplete="new-password" spellcheck="false"><button type="button" class="quiet makePw">Make one for me</button></div>
+    </label>
+    <div class="dlgbuttons"><button type="submit" value="save">Add person</button><button type="button" class="secondary close">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="editDlg" aria-labelledby="editT">
+  <form method="dialog" id="editForm" novalidate>
+    <h2 id="editT">Edit person</h2>
+    <div class="msg" role="alert" tabindex="-1"></div>
+    <input type="hidden" name="id">
+    <label class="notAdmin">Role <select name="role"><option value="student">Student</option><option value="tutor">Tutor</option></select></label>
+    <label>Full name <input name="full_name" required maxlength="120" autocomplete="off"></label>
+    <label class="notAdmin">Email <input name="email" type="email" required autocomplete="off"></label>
+    <label class="forStudent">Student number <span class="hint">Optional.</span><input name="student_number" maxlength="40" autocomplete="off"></label>
+    <label class="check notAdmin"><input type="checkbox" name="is_active"> Account switched on <span class="hint">Switch it off to stop them signing in. Nothing is deleted, and you can switch it back on.</span></label>
+    <div class="dlgbuttons"><button type="submit" value="save">Save changes</button><button type="button" class="secondary close">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="pwDlg" aria-labelledby="pwT">
+  <form method="dialog" id="pwForm" novalidate>
+    <h2 id="pwT">New password</h2>
+    <p class="lead" id="pwWho"></p>
+    <div class="msg" role="alert" tabindex="-1"></div>
+    <input type="hidden" name="id">
+    <label>New password <span class="hint">At least 12 characters, with a letter and a number. They are signed out everywhere and use this next time.</span>
+      <div class="pwrow"><input name="password" required minlength="12" autocomplete="new-password" spellcheck="false"><button type="button" class="quiet makePw">Make one for me</button></div>
+    </label>
+    <div class="dlgbuttons"><button type="submit" value="save">Save password</button><button type="button" class="secondary close">Cancel</button></div>
+  </form>
+</dialog>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+</body>
+</html>

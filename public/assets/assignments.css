@@ -1,0 +1,38 @@
+/* Step 7: assignments (course lists, the hand-in page, marking, and the editor). Uses .tutlist, .tform and .savebar from tutorials.css. */
+.badge.bad { background: #fde8e8; color: var(--bad); }
+.awhen { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; }
+.due { font-weight: 700; font-size: .92rem; }
+.due.soon { color: var(--margin); }
+.due.late { color: var(--bad); }
+.afacts { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0 0 1.2rem; }
+.afacts > div { background: #fff; border: 2px solid var(--rule); border-radius: 8px; padding: .6rem .9rem; display: grid; gap: .1rem; min-width: 10rem; }
+.afacts span { font: 700 .75rem var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+.afacts b { font-size: 1.05rem; }
+.abrief { background: #fff; border: 2px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.3rem; max-width: 46em; }
+.abrief p { margin: 0 0 .8rem; }
+.abrief ul { margin: 0 0 .8rem; padding-left: 1.3rem; }
+.abrief a, .feedback a { overflow-wrap: anywhere; }
+.handin { background: #f3f7ff; border: 2px solid #c9d8f5; border-radius: 10px; padding: 1.1rem 1.3rem; display: grid; gap: .8rem; margin-top: 1.4rem; max-width: 46em; }
+.handin h2, .markbox h2 { margin: 0; }
+.handstate { margin: 0; overflow-wrap: anywhere; }
+.handform { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: end; }
+.handform input { width: 100%; }
+@media (max-width: 34rem) { .handform { grid-template-columns: 1fr; } }
+.handin details ul { margin: .4rem 0 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
+.markbox { background: #e7f5ee; border: 2px solid #b9e2cd; border-radius: 10px; padding: 1.1rem 1.3rem; display: grid; gap: .5rem; margin-top: 1.4rem; max-width: 46em; }
+.markbig { margin: 0; font-size: 1.2rem; }
+.markbig b { font: 800 2.2rem/1 var(--display); color: var(--ok); }
+.markbig small { margin-left: .4rem; color: var(--ink-soft); font-weight: 700; }
+.feedback p { margin: 0 0 .6rem; }
+.staffbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 0 1rem; }
+.marksum { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0 .8rem; }
+.marksum div { background: #fff; border: 2px solid var(--rule); border-radius: 8px; padding: .5rem .8rem; display: grid; }
+.marksum b { font: 800 1.5rem/1.1 var(--display); }
+.marksum span { color: var(--ink-soft); font-size: .88rem; }
+.marktable td { vertical-align: top; }
+.marktable td:nth-child(2) { overflow-wrap: anywhere; max-width: 16rem; }
+.markcell { white-space: nowrap; }
+.markcell input { width: 5.5rem; }
+.markcell .outof { color: var(--ink-soft); }
+.marktable textarea { width: 100%; min-width: 12rem; }
+.marktable .saved { display: block; color: var(--ok); font-size: .85rem; margin-top: .2rem; }

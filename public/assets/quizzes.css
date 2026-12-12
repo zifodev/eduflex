@@ -1,0 +1,146 @@
+/* Step 8: quizzes (course lists, taking a quiz, results, the editor) and the gradebook. Builds on tutorials.css and assignments.css. */
+.courseacts { margin: -.6rem 0 1rem; }
+.courseacts:empty, .courseacts:has(> [hidden]:only-child) { display: none; }
+.due.open { color: var(--ok); }
+.kind { display: inline-block; font: 700 .72rem var(--body); text-transform: uppercase; letter-spacing: .06em; padding: .15rem .45rem; border-radius: 5px; background: #eef2fa; color: var(--ink-soft); vertical-align: middle; }
+.kind.assignment { background: #e8edff; color: var(--action-dark); }
+.kind.quiz { background: #fff1cc; color: #7a4b00; }
+.threecol { display: grid; grid-template-columns: 1fr 1fr 12rem; gap: 1rem; align-items: start; }
+@media (max-width: 46rem) { .threecol { grid-template-columns: 1fr; } }
+
+/* ----- Taking a quiz ----- */
+.qstage { display: grid; gap: 1.1rem; max-width: 48rem; }
+.qstage:focus { outline: none; }
+.qintro { display: grid; gap: 1.1rem; }
+.qinstr { background: #fff; border: 2px solid var(--rule); border-radius: 10px; padding: .9rem 1.2rem; }
+.qinstr h2 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.qinstr p { margin: 0; }
+.qchips { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .7rem; }
+.qchips li { position: relative; overflow: hidden; background: linear-gradient(140deg, #ffffff 0%, #f1f4ff 100%); border: 2px solid var(--rule); border-radius: 14px; padding: .8rem 1rem; display: grid; }
+.qchips li::after { content: ""; position: absolute; right: -1.2rem; top: -1.2rem; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: radial-gradient(circle, rgba(37, 70, 201, .14), transparent 70%); }
+.qchips b { font: 800 2rem/1.1 var(--display); color: var(--action); }
+.qchips b.small { font-size: 1.35rem; line-height: 1.5; }
+.qchips span { color: var(--ink-soft); font-weight: 700; font-size: .88rem; }
+.qhow { margin: 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: .55rem; }
+.qhow li { counter-increment: how; display: grid; grid-template-columns: 2.1rem 1fr; gap: .7rem; align-items: start; background: #fff; border: 2px solid var(--rule); border-radius: 10px; padding: .7rem .9rem; }
+.qhow li::before { content: counter(how); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--action); color: #fff; font-weight: 700; }
+.qwarn { margin: 0; background: #fff1cc; border-radius: 10px; padding: .75rem 1rem; }
+.qgo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.qgo p { margin: 0; flex-basis: 100%; }
+button.qstart { font-size: 1.15rem; padding: .85rem 2rem; border-radius: 999px; background: linear-gradient(120deg, var(--action), #6a4bd8); box-shadow: 0 6px 18px rgba(37, 70, 201, .28); }
+button.qstart:hover { filter: brightness(1.08); }
+body.admin button.qstart { background: var(--action); box-shadow: none; }
+.qwait { background: #fff; border: 2px dashed var(--rule); border-radius: 12px; padding: 1.1rem 1.3rem; }
+.qwait p { margin: 0 0 .3rem; }
+.big { font: 800 1.35rem/1.25 var(--display); margin: 0 0 .3rem; }
+
+.qbar { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-items: center; background: rgba(251, 252, 254, .96); backdrop-filter: blur(6px); border: 2px solid var(--rule); border-radius: 14px; padding: .7rem 1rem .8rem; }
+.qwhere { display: grid; }
+.qwhere b { font: 800 1.15rem var(--display); }
+.qwhere span { color: var(--ink-soft); font-size: .9rem; }
+.qtimer { grid-row: span 2; font: 800 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; padding: .45rem .9rem; border-radius: 12px; background: #e8edff; color: var(--action-dark); display: flex; align-items: baseline; gap: .35rem; }
+.qtimer small { font: 700 .75rem var(--body); text-transform: uppercase; letter-spacing: .06em; }
+.qtimer.amber { background: #fff1cc; color: #7a4b00; }
+.qtimer.red { background: #fde8e8; color: var(--bad); animation: qpulse 1s ease-in-out infinite; }
+@keyframes qpulse { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .qtimer.red { animation: none; } }
+.qsave { font-size: .85rem; color: var(--ok); font-weight: 700; }
+.qsave.bad { color: var(--bad); }
+.qprog { grid-column: 1 / -1; height: .5rem; background: #e3e9f6; border-radius: 999px; overflow: hidden; }
+.qprog i { display: block; height: 100%; background: linear-gradient(90deg, var(--action), #6a4bd8, var(--ok)); border-radius: 999px; transition: width .35s ease; }
+.qdots { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.qdots button { min-width: 2.2rem; height: 2.2rem; padding: 0 .5rem; border-radius: 999px; background: #fff; color: var(--ink-soft); box-shadow: inset 0 0 0 2px var(--rule); font-size: .9rem; }
+.qdots button:hover { background: var(--highlight); }
+.qdots button.done { background: #e7f5ee; color: var(--ok); box-shadow: inset 0 0 0 2px #b9e2cd; }
+.qdots button.here { background: var(--action); color: #fff; box-shadow: 0 0 0 3px rgba(37, 70, 201, .25); }
+.qdots button.check { padding: 0 .9rem; font-weight: 700; }
+
+.qcard { margin: 0; background: #fff; border: 2px solid var(--rule); border-radius: 16px; padding: 1.3rem 1.4rem 1.2rem; display: grid; gap: .6rem; box-shadow: 0 10px 30px rgba(27, 35, 64, .06); }
+.qcard legend { float: left; width: 100%; padding: 0; display: grid; gap: .3rem; }
+.qcard legend + * { clear: both; }
+.qnum { font: 700 .78rem var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--action); }
+.qprompt { font: 700 1.3rem/1.35 var(--display); }
+.qcard .hint { margin: 0; }
+.qopts { display: grid; gap: .6rem; }
+.qopt { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; align-items: center; background: #f7f9ff; border: 2px solid var(--rule); border-radius: 12px; padding: .75rem .9rem; cursor: pointer; font-weight: 400; transition: border-color .15s, background .15s, transform .15s; }
+.qopt:hover { border-color: var(--action); transform: translateY(-1px); }
+.qopt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.qopt .letter { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--rule); font-weight: 700; color: var(--ink-soft); }
+.qopt .otext { font-size: 1.05rem; overflow-wrap: anywhere; }
+.qopt:has(input:checked) { border-color: var(--action); background: #e8edff; }
+.qopt:has(input:checked) .letter { background: var(--action); color: #fff; box-shadow: none; }
+.qopt:has(input:focus-visible) { outline: 3px solid var(--highlight); outline-offset: 2px; }
+.qcard .clear { justify-self: start; }
+
+.qcheck { background: #fff; border: 2px solid var(--rule); border-radius: 16px; padding: 1.2rem 1.4rem; display: grid; gap: .6rem; }
+.qcheck h2 { margin: 0; }
+.qcheck p { margin: 0; }
+.qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+.qlist li { display: flex; justify-content: space-between; gap: .8rem; align-items: center; border-bottom: 1px solid var(--rule); padding: .3rem 0; }
+.qlist button.quiet { text-align: left; font-size: .95rem; color: var(--ink); }
+
+.qscore { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; background: linear-gradient(135deg, #e7f5ee, #eef2ff); border: 2px solid #c9e3d6; border-radius: 16px; padding: 1.2rem 1.4rem; }
+.qscore p { margin: 0 0 .25rem; }
+.ring { --p: 0; width: 7rem; height: 7rem; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: conic-gradient(var(--ok) calc(var(--p) * 1%), #dfe6f3 0); }
+.ring.low { background: conic-gradient(#e0a526 calc(var(--p) * 1%), #dfe6f3 0); }
+.ring span { width: 5.5rem; height: 5.5rem; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.ring b { font: 800 1.6rem var(--display); }
+
+.qreview { margin-top: 1.6rem; max-width: 48rem; }
+.qreviewlist { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.qreviewlist > li { background: #fff; border: 2px solid var(--rule); border-left-width: 6px; border-radius: 10px; padding: .8rem 1rem; }
+.qreviewlist > li.right { border-left-color: var(--ok); }
+.qreviewlist > li.wrong { border-left-color: var(--bad); }
+.qreviewlist .qq { margin: 0 0 .5rem; }
+.ropts { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+.ropts li { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .35rem .6rem; border-radius: 8px; background: #f7f9ff; }
+.ropts li.correct { background: #e7f5ee; color: #14533a; font-weight: 700; }
+.ropts li.picked { background: #fde8e8; color: var(--bad); }
+.ropts .letter { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--rule); font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
+.ropts .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.qanswers { margin: 0 0 1.4rem; }
+.qanswers summary { font-weight: 700; color: var(--action); cursor: pointer; margin-bottom: .6rem; }
+
+/* ----- Results for staff ----- */
+.qstats { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; max-width: 48rem; }
+.qstats li { display: grid; grid-template-columns: 1fr 10rem 6rem; gap: .8rem; align-items: center; }
+.qstats .sbar { height: .7rem; background: #e3e9f6; border-radius: 999px; overflow: hidden; }
+.qstats .sbar i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
+.qstats .sbar.low i { background: #e0a526; }
+.qstats .sp { font-weight: 700; font-size: .9rem; }
+@media (max-width: 40rem) { .qstats li { grid-template-columns: 1fr; gap: .2rem; } }
+
+/* ----- The editor ----- */
+.qedit { background: #fff; border: 2px solid var(--rule); border-left: 6px solid #e0a526; border-radius: 8px; padding: .9rem 1rem 1rem; display: grid; gap: .8rem; }
+.qedit .cardtop { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.qedit h3 { margin: 0; font: 700 1rem var(--display); display: flex; align-items: center; gap: .5rem; }
+.qedit .num { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #e0a526; color: var(--ink); font-size: .9rem; }
+.qedit .actions { margin: 0; gap: .2rem; }
+.danger-text { color: var(--bad) !important; }
+.optedit { border: 0; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.optedit legend { font-weight: 700; margin-bottom: .3rem; }
+.optrow { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; border-radius: 10px; padding: .2rem .3rem; }
+.optrow.right { background: #e7f5ee; }
+.optrow label.check { gap: .35rem; }
+.optrow .letter { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--rule); font-weight: 700; font-size: .85rem; }
+.optrow.right .letter { background: var(--ok); color: #fff; box-shadow: none; }
+.optrow input:not([type]) { width: 100%; }
+.optedit > button { justify-self: start; }
+
+/* ----- Gradebook ----- */
+.gradewrap { max-height: 75vh; }
+.gradebook { border-collapse: separate; border-spacing: 0; }
+.gradebook th, .gradebook td { white-space: nowrap; text-align: center; border-bottom: 1px solid var(--rule); padding: .5rem .7rem; }
+.gradebook thead th { position: sticky; top: 0; z-index: 2; background: #f3f6fd; vertical-align: bottom; max-width: 11rem; white-space: normal; }
+.gradebook thead th a { display: block; margin-top: .2rem; font-weight: 700; }
+.gradebook thead th small, .gradebook td small { display: block; color: var(--ink-soft); font-weight: 400; font-size: .78rem; }
+.gradebook .sticky { position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; }
+.gradebook thead .sticky { z-index: 3; background: #f3f6fd; }
+.gradebook tfoot th, .gradebook tfoot td { background: #f7f9ff; font-weight: 700; }
+.gradebook td.held { color: var(--ink-soft); font-style: italic; }
+.gradebook td.total { background: #f1f8f4; }
+.gradebook .none { color: #9aa3bf; }
+.gradelist .gcell { white-space: nowrap; font-size: 1.05rem; }
+.gradelist .gcell small { color: var(--ink-soft); margin-left: .3rem; }
+#mine { display: grid; gap: 1rem; }

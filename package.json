@@ -1,0 +1,23 @@
+{
+  "name": "eduflex",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EduFlex learning site and admin panel (ICT301 Group 3)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "start": "node server.js",
+    "build": "node scripts/bundle.js && node scripts/migrate.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "pg": "^8.13.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

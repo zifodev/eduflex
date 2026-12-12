@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradebook – EduFlex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css"><link rel="stylesheet" href="/assets/quizzes.css">
+</head>
+<body data-page="gradebook">
+<header class="top"><a class="brand" href="/home.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" id="back" href="/home.html">← Back</a>
+    <h1 id="t">Loading…</h1>
+    <p class="lead" id="sub"></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <div id="book" hidden>
+      <p id="bookEmpty" class="previewnote" hidden>There are no published assignments or quizzes in this course yet.</p>
+      <section id="mine" hidden aria-label="Your grades">
+        <div class="qscore" id="mineSum"></div>
+        <ul id="mineList" class="tutlist gradelist"></ul>
+      </section>
+      <section id="staffBook" hidden aria-label="Gradebook">
+        <div class="sechead"><p class="hint">Assignment marks and best quiz scores for every student. “Overall so far” adds up the work that has been marked, so work not marked yet doesn’t pull it down.</p>
+          <div class="actions"><button type="button" class="secondary" id="download">Download gradebook (CSV)</button></div></div>
+        <div class="tablewrap gradewrap"><table class="gradebook"><thead id="bookHead"></thead><tbody id="bookBody"></tbody><tfoot id="bookFoot"></tfoot></table></div>
+        <p class="hint">Grey numbers with “not released” are assignment marks that students can’t see yet. Release them on the assignment’s marking page.</p>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/quizzes.js" defer></script>
+</body>
+</html>

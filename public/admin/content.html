@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content: EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css">
+</head>
+<body data-page="content" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html" >Dashboard</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="dash" aria-labelledby="t">
+    <div class="dash-head">
+      <div><h1 id="t">Tutorials</h1><p class="lead" id="lead"></p></div>
+      <div class="actions"><button type="button" id="newBtn">New</button></div>
+    </div>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <form id="cf" class="filters cf" role="search">
+      <label>Course <select name="course"><option value="">All courses</option></select></label>
+      <label>Show <select name="status"><option value="">Everything</option><option value="published">Live for students</option><option value="draft">Drafts only</option></select></label>
+      <label>Search <input name="q" type="search" placeholder="Type a title" autocomplete="off"></label>
+    </form>
+    <div class="card"><div class="tablewrap"><table><thead id="ch"></thead><tbody id="cb"><tr><td>Loading…</td></tr></tbody></table></div></div>
+  </section>
+</main>
+<dialog id="makeDlg" aria-labelledby="makeT">
+  <form method="dialog" id="makeForm">
+    <h2 id="makeT">Which course is it for?</h2>
+    <label>Course <select id="makeCourse" required></select></label>
+    <div class="dlgbuttons"><button type="submit">Continue</button><button type="button" class="secondary" id="makeCancel">Cancel</button></div>
+  </form>
+</dialog>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/admin-dashboard.js" defer></script>
+</body>
+</html>

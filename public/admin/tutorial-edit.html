@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial – EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css"><link rel="stylesheet" href="/assets/tutorials.css">
+</head>
+<body data-page="tutorial-edit" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html">Overview</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html" aria-current="page">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" id="back" href="/admin/courses.html">← Back</a>
+    <h1 id="t">New tutorial</h1>
+    <p class="lead"><span id="sub"></span> <span id="state" class="badge off">Draft: only staff can see it</span></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <form id="tform" class="tform" novalidate hidden onsubmit="return false">
+      <label>Tutorial title <input name="title" required maxlength="200" autocomplete="off" placeholder="For example: Week 3 – Designing a database"></label>
+      <div class="twocol">
+        <label>Week <select name="week_number"><option value="">No week</option></select></label>
+        <label>Short summary (optional) <span class="hint">One or two sentences on what students will learn.</span><textarea name="summary" rows="2" maxlength="1000"></textarea></label>
+      </div>
+      <h2>Steps (<span id="nSteps">0</span>)</h2>
+      <p class="hint">Students see one step at a time. A <b>lesson</b> is something to read or watch. An <b>activity</b> asks a question that students answer in a box.</p>
+      <ol id="steps" class="stepcards"></ol>
+      <div class="actions"><button type="button" class="secondary" id="addLesson">+ Add lesson step</button><button type="button" class="secondary" id="addActivity">+ Add activity step</button></div>
+      <div class="savebar" id="bar">
+        <button type="button" class="secondary" id="previewBtn">Preview</button>
+        <button type="button" class="secondary" id="saveDraft">Save draft</button>
+        <button type="button" id="publish">Publish to students</button>
+        <button type="button" id="saveLive" hidden>Save changes</button>
+        <button type="button" class="secondary" id="unpublish" hidden>Unpublish</button>
+        <button type="button" class="danger" id="remove" hidden>Delete tutorial</button>
+      </div>
+    </form>
+    <section id="preview" class="panel previewbox" hidden tabindex="-1" aria-labelledby="previewTitle">
+      <div class="cardtop"><div><p class="tkind">Preview: what students see</p><h2 id="previewTitle"></h2></div><button type="button" class="secondary" id="closePreview">Close preview</button></div>
+      <div id="previewPlayer" class="player"></div>
+    </section>
+    <section id="classBox" hidden aria-labelledby="classT">
+      <h2 id="classT">How the class is doing</h2>
+      <p class="hint" id="classSum"></p>
+      <div class="tablewrap"><table class="classprog"><thead><tr><th>Student</th><th>Progress</th><th>Answers</th></tr></thead><tbody id="classList"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+    </section>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/tutorials.js" defer></script>
+</body>
+</html>

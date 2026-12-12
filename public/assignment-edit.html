@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment – EduFlex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/tutorials.css"><link rel="stylesheet" href="/assets/assignments.css">
+</head>
+<body data-page="assignment-edit">
+<header class="top"><a class="brand" href="/home.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <a class="backlink" id="back" href="/home.html">← Back</a>
+    <h1 id="t">New assignment</h1>
+    <p class="lead"><span id="sub"></span> <span id="state" class="badge off">Draft: only staff can see it</span></p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+    <form id="aform" class="tform" novalidate hidden onsubmit="return false">
+      <label>Assignment title <input name="title" required maxlength="200" autocomplete="off" placeholder="For example: Assignment 1 – Requirements report"></label>
+      <div class="twocol">
+        <label>Total marks <input name="total_points" type="number" min="1" max="1000" step="1" required></label>
+        <label>Due date and time <span class="hint">Sydney time. Students can still hand in after this, and late work is marked as late.</span><input name="due_at" type="datetime-local" required></label>
+      </div>
+      <label>Brief <span class="hint">What students need to do and hand in. A blank line starts a new paragraph, start a line with “- ” for a bullet point, and **two stars** make words bold. Web links become clickable.</span>
+        <textarea name="brief" rows="12" maxlength="20000"></textarea></label>
+      <p class="hint">Students hand in a link to their work, for example a Google Drive, OneDrive or GitHub link.</p>
+      <div class="savebar" id="bar">
+        <a class="button secondary" id="viewLink" href="#" hidden>Hand-ins and marking</a>
+        <button type="button" class="secondary" id="saveDraft">Save draft</button>
+        <button type="button" id="publish">Publish to students</button>
+        <button type="button" id="saveLive" hidden>Save changes</button>
+        <button type="button" class="secondary" id="unpublish" hidden>Unpublish</button>
+        <button type="button" class="danger" id="remove" hidden>Delete assignment</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/assignments.js" defer></script>
+</body>
+</html>
