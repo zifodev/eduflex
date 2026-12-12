@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample data: EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css">
+</head>
+<body data-page="sample" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html" >Dashboard</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <h1 id="t">Sample data</h1>
+    <p class="lead">Make EduFlex look full for a demo. One button adds made-up tutors, students, courses, tutorials, assignments, quizzes and class links. Another removes all of it again. Your real people and courses are never touched.</p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+
+    <div class="panel" id="status"><p>Checking…</p></div>
+
+    <div class="stats" id="willAdd" aria-label="What gets added">
+      <div class="stat"><b>6</b>tutors</div><div class="stat"><b>36</b>students</div><div class="stat"><b>9</b>courses</div>
+      <div class="stat"><b>27</b>tutorials</div><div class="stat"><b>18</b>assignments</div><div class="stat"><b>9</b>quizzes</div><div class="stat"><b>27</b>class and tutorial links</div>
+    </div>
+    <p class="hint">Every sample account ends in <b>@sample.eduflex.test</b> and every sample course is in the trimester <b>T1 2027 (sample)</b>, so they are easy to spot. Each student is in four courses. Due dates are spread over the next three weeks, so the calendar looks busy.</p>
+
+    <div class="actions">
+      <button type="button" id="load">Add the sample data</button>
+      <button type="button" id="remove" class="secondary" hidden>Remove the sample data</button>
+    </div>
+
+    <div id="done" class="panel" hidden aria-live="polite">
+      <h2>Sample data added</h2>
+      <p>This is the only time the sign-in passwords are shown. Download the list now and keep it somewhere safe. Each sample person signs in with their email and their own password.</p>
+      <p><a id="csv" class="button" href="#" download="eduflex-sample-logins.csv">Download the sign-in list (CSV)</a></p>
+      <div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Password</th></tr></thead><tbody id="firstFew"></tbody></table></div>
+      <p class="hint" id="more"></p>
+    </div>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+<script src="/assets/admin-sample.js" defer></script>
+</body>
+</html>

@@ -13,6 +13,16 @@
     <div class="welcome"><div class="who"><div class="avatar" aria-hidden="true"></div><div><h1 id="t">Hi, <span data-name></span></h1><span id="role" class="role"></span></div></div><p id="today" class="today"></p></div>
     <div id="summary" class="stats dash-stats" aria-live="polite"></div>
 
+    <section id="calBox" class="dash-block calendar" aria-labelledby="calH">
+      <div class="calbar">
+        <h2 id="calH">Calendar</h2>
+        <div class="calnav"><button type="button" id="calPrev" class="quiet" aria-label="Previous month">‹</button><span id="calTitle" class="caltitle" aria-live="polite"></span><button type="button" id="calNext" class="quiet" aria-label="Next month">›</button><button type="button" id="calToday" class="quiet">Today</button></div>
+      </div>
+      <ul class="callegend" aria-label="Key"><li><i class="dot later"></i> Not due yet</li><li><i class="dot soon"></i> Due soon</li><li><i class="dot late"></i> Overdue</li><li><i class="dot done"></i> Handed in</li></ul>
+      <div id="calGrid" class="calgrid"><p class="hint">Loading the calendar…</p></div>
+      <div id="calDetail" class="caldetail" aria-live="polite"></div>
+    </section>
+
     <section class="dash-block" aria-labelledby="cH">
       <h2 id="cH">My courses</h2>
       <ul id="courses" class="courses dash-courses"><li>Loading your courses…</li></ul>
@@ -42,5 +52,6 @@
   </section>
 </main>
 <script src="/assets/app.js" defer></script>
+<script src="/assets/calendar.js" defer></script>
 </body>
 </html>

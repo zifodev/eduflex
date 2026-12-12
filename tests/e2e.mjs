@@ -846,5 +846,46 @@ r = await call('T5', 'GET', '/api/admin/content?type=quiz&panel=site');
 check('a tutor cannot read the admin content list', r.status === 403 || r.status === 401);
 for (const p of ['/admin/content.html', '/assets/admin-dashboard.js', '/assets/admin-shell.css']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }
 
+// ===== Sample data (made-up tutors, students and courses) =====
+r = await call('A', 'GET', '/api/admin/sample-data?panel=admin');
+check('sample data starts not loaded', r.status === 200 && r.data.loaded === false);
+r = await call('S5', 'POST', '/api/admin/sample-data?panel=site');
+check('a student cannot load sample data', r.status === 403 || r.status === 401);
+const beforeSample = (await q('select count(*)::int n from profiles')).rows[0].n;
+r = await call('A', 'POST', '/api/admin/sample-data?panel=admin');
+check('admin loads sample data', r.status === 200 && r.data.counts.tutors === 6 && r.data.counts.students === 36 && r.data.counts.courses === 9 && r.data.accounts.length === 42);
+const sd = r.data;
+check('sample people are in the database', (await q("select count(*)::int n from profiles where email like '%@sample.eduflex.test'")).rows[0].n === 42 && (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample + 42);
+check('every sample course has tutorials, work, a quiz and class links', (await q("select count(*)::int n from courses c where c.trimester = 'T1 2027 (sample)' and (select count(*) from tutorials where course_id=c.id) = 3 and (select count(*) from assignments where course_id=c.id) = 2 and (select count(*) from quizzes where course_id=c.id) = 1 and (select count(*) from materials where course_id=c.id and link_url is not null) = 3 and exists (select 1 from course_instructors where course_id=c.id)")).rows[0].n === 9);
+check('every sample quiz question has a right answer', (await q("select count(*)::int n from quiz_questions qq where qq.quiz_id in (select id from quizzes where course_id in (select id from courses where trimester='T1 2027 (sample)')) and exists (select 1 from quiz_answer_keys k where k.question_id = qq.id)")).rows[0].n === 27);
+check('sample students are in four courses each', (await q("select count(*)::int n from (select student_id from enrolments where course_id in (select id from courses where trimester='T1 2027 (sample)') group by student_id having count(*) = 4) x")).rows[0].n === 36);
+const sStu = sd.accounts.find(a => a.role === 'student'), sTut = sd.accounts.find(a => a.role === 'tutor');
+r = await call('SS', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
+check('a sample student can sign in with the password from the list', r.status === 200);
+r = await call('ST', 'POST', '/api/auth/sign-in', { email: sTut.email, password: sTut.password, panel: 'site' });
+check('a sample tutor can sign in with the password from the list', r.status === 200);
+r = await call('A', 'POST', '/api/admin/sample-data?panel=admin');
+check('sample data cannot be loaded twice', r.status === 409);
+r = await call('A', 'GET', '/api/admin/sample-data?panel=admin');
+check('sample data shows as loaded', r.data.loaded === true && r.data.people === 42 && r.data.courses === 9);
+r = await call('A', 'POST', '/api/admin/sample-data/remove?panel=admin');
+check('admin removes sample data', r.status === 200 && r.data.courses === 9 && r.data.people === 42);
+check('removal leaves the real data alone', (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample && (await q("select count(*)::int n from courses where trimester = 'T1 2027 (sample)'")).rows[0].n === 0);
+r = await call('SS2', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
+check('a removed sample account cannot sign in', r.status !== 200);
+for (const p of ['/admin/sample.html', '/assets/admin-sample.js']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }
+
+// ===== Calendar =====
+const calMonth = new Date().toISOString().slice(0, 7);
+r = await call('S5', 'GET', '/api/calendar?month=' + calMonth + '&panel=site');
+check('student calendar loads', r.status === 200 && r.data.role === 'student' && Array.isArray(r.data.items) && r.data.month === calMonth);
+r = await call('S5', 'GET', '/api/calendar?month=not-a-month');
+check('a bad month falls back to this month', r.status === 200 && r.data.month === new Date().toISOString().slice(0, 7));
+r = await call('T5', 'GET', '/api/calendar?month=' + calMonth);
+check('tutor calendar loads', r.status === 200 && r.data.role === 'tutor');
+r = await call('nobody', 'GET', '/api/calendar?month=' + calMonth);
+check('calendar needs a sign-in', r.status === 401);
+for (const p of ['/assets/calendar.js', '/index.html']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }
+
 console.log(`\n${pass} passed, ${fail} failed`);
 server.close(); await sock.stop(); process.exit(0);

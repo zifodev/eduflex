@@ -131,3 +131,40 @@ main:focus { outline: none; }
 
 @media (max-width: 30rem) { .sheet { padding: 1.4rem 1.1rem; } header.top { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Sign-in page: a full-width split. A bold blue panel on the left, the sign-in card on a soft background on the right. */
+body[data-page="sign-in"] { background: #f3f6ff; }
+body[data-page="sign-in"] header.top { position: absolute; inset: 0 0 auto 0; background: transparent; border: 0; z-index: 2; }
+body[data-page="sign-in"] header.top .brand { color: #fff; }
+body[data-page="sign-in"] header.top .brand::before { background: rgba(255,255,255,.95); }
+body[data-page="sign-in"] main { padding: 0; display: block; }
+body[data-page="sign-in"] .landing { width: 100%; min-height: calc(100vh - 3.2rem); gap: 0; grid-template-columns: 1.15fr 1fr; align-items: stretch; background: linear-gradient(90deg, transparent 0 53.5%, #f3f6ff 53.5%); }
+body[data-page="sign-in"] .intro { position: relative; overflow: hidden; color: #fff; padding: 6.5rem clamp(1.5rem, 5vw, 4.5rem) 3rem; background: radial-gradient(60rem 30rem at 10% 0%, #3b6cf5 0%, transparent 60%), linear-gradient(160deg, #1d4ed8 0%, #3730a3 70%, #312e81 100%); display: flex; flex-direction: column; justify-content: center; }
+body[data-page="sign-in"] .intro::after { content: ""; position: absolute; width: 26rem; height: 26rem; right: -9rem; bottom: -9rem; border-radius: 50%; background: rgba(255,255,255,.07); }
+body[data-page="sign-in"] .intro h1 { color: #fff; max-width: 14ch; }
+body[data-page="sign-in"] .intro .lead { color: #dbe4ff; max-width: 34rem; }
+body[data-page="sign-in"] .features b { color: #fff; }
+body[data-page="sign-in"] .features span.d { color: #c7d4ff; }
+body[data-page="sign-in"] .features .ico { background: rgba(255,255,255,.16); }
+body[data-page="sign-in"] .landing .sheet { align-self: center; justify-self: center; width: min(100% - 2rem, 26rem); margin: 3rem 0; padding: 2.2rem 2rem 1.6rem; border-radius: 20px; box-shadow: 0 20px 50px -20px rgba(30,58,138,.35); }
+.peek { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; position: relative; z-index: 1; }
+.peek .pk { background: rgba(255,255,255,.96); color: #1a2238; border-radius: 16px; padding: .9rem 1.1rem; box-shadow: 0 14px 30px -14px rgba(0,0,20,.5); font-size: .88rem; }
+.peek .pk b { display: block; margin-bottom: .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #475569; }
+.peek .cal { min-width: 16rem; transform: rotate(-1.5deg); }
+.peek .prog { min-width: 12rem; align-self: flex-end; transform: rotate(1.5deg); }
+.peek .r { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; font-weight: 700; }
+.peek .r em { margin-left: auto; font-style: normal; font-weight: 400; color: #64748b; }
+.peek .d { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; }
+.peek .d.b { background: #3b82f6; } .peek .d.a { background: #f59e0b; } .peek .d.g { background: #16a34a; }
+.peek .bar { display: block; height: .55rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.peek .bar i { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #16a34a); }
+.peek em { display: block; margin-top: .4rem; font-style: normal; color: #64748b; }
+@media (max-width: 52rem) {
+  body[data-page="sign-in"] .landing { grid-template-columns: 1fr; background: #f3f6ff; min-height: 0; }
+  body[data-page="sign-in"] header.top { position: static; background: #fff; border-bottom: 1px solid var(--rule); }
+  body[data-page="sign-in"] header.top .brand { color: var(--ink); }
+  body[data-page="sign-in"] header.top .brand::before { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+  body[data-page="sign-in"] .landing .sheet { order: -1; margin: 1.5rem 0; }
+  body[data-page="sign-in"] .intro { padding: 2rem 1.4rem 2.5rem; }
+  .peek { display: none; }
+}

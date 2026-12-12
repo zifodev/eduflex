@@ -43,7 +43,7 @@ document.querySelectorAll('body:not(.admin) header.top nav a').forEach(a => {
   nav.innerHTML = `<p class="mg">Overview</p>${link('/admin/home.html', '🏠', 'Dashboard')}
     <p class="mg">People</p>${link('/admin/people.html?role=student', '🎓', 'Students')}${link('/admin/people.html?role=tutor', '🧑‍🏫', 'Tutors')}
     <p class="mg">Teaching</p>${link('/admin/courses.html', '📚', 'Courses')}${link('/admin/content.html?type=tutorial', '🧭', 'Tutorials')}${link('/admin/content.html?type=assignment', '📝', 'Assignments')}${link('/admin/content.html?type=quiz', '✅', 'Quizzes')}
-    <p class="mg">Account</p>${link('/admin/change-password.html', '🔑', 'Change password')}<button id="signout" class="quiet" type="button">Sign out</button>`;
+    <p class="mg">Account</p>${link('/admin/sample.html', '🎭', 'Sample data')}${link('/admin/change-password.html', '🔑', 'Change password')}<button id="signout" class="quiet" type="button">Sign out</button>`;
   const here = location.pathname + location.search;
   nav.querySelectorAll('a').forEach(a => {
     const h = a.getAttribute('href'), hp = h.split('?')[0];
