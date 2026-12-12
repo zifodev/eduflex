@@ -17,7 +17,7 @@ export async function seedOnce(pool) {
   return 'added ' + JSON.stringify(counts);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if ((process.argv[1] || '').endsWith('seed-sample.js')) {
   if (process.env.DATABASE_URL_UNPOOLED) process.env.DATABASE_URL = process.env.DATABASE_URL_UNPOOLED;
   const pool = getPool();
   try { console.log('sample data:', await seedOnce(pool)); }

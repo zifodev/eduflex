@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/bundle.js && node scripts/migrate.js",
+  "buildCommand": "node scripts/bundle.js && node scripts/migrate.js && node scripts/seed-sample.js",
   "outputDirectory": "public",
   "rewrites": [
     {
