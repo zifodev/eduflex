@@ -853,8 +853,10 @@ r = await call('S5', 'POST', '/api/admin/sample-data?panel=site');
 check('a student cannot load sample data', r.status === 403 || r.status === 401);
 const beforeSample = (await q('select count(*)::int n from profiles')).rows[0].n;
 r = await call('A', 'POST', '/api/admin/sample-data?panel=admin');
-check('admin loads sample data', r.status === 200 && r.data.counts.tutors === 6 && r.data.counts.students === 36 && r.data.counts.courses === 9 && r.data.accounts.length === 42);
+check('admin loads sample data', r.status === 200 && r.data.counts.tutors === 10 && r.data.counts.students === 48 && r.data.counts.courses === 17 && r.data.accounts.length === 58);
 check('sample data adds hand-ins, marks, quiz tries and sign-ins', r.data.counts.handins > 50 && r.data.counts.attempts > 30 && (await q(`select count(*)::int n from marks m join profiles p on p.id = m.student_id where p.email like '%@sample.eduflex.test'`)).rows[0].n > 20 && (await q(`select count(*)::int n from login_attempts where email like '%@sample.eduflex.test'`)).rows[0].n > 30);
+check('some sample courses have two quizzes, and there are 23 in all', (await q("select count(*)::int n from quizzes where course_id in (select id from courses where trimester='T1 2027 (sample)')")).rows[0].n === 23 && (await q("select count(*)::int n from (select course_id from quizzes where course_id in (select id from courses where trimester='T1 2027 (sample)') group by course_id having count(*) = 2) x")).rows[0].n === 6);
+check('sample hand-ins are dated around the deadline, mostly on time', (await q("select count(*) filter (where x.submitted_at <= a.due_at)::int ok, count(*)::int n from submissions x join assignments a on a.id = x.assignment_id join courses c on c.id = a.course_id where c.trimester = 'T1 2027 (sample)'")).rows.every(r => r.n > 0 && r.ok / r.n > 0.8));
 { const ov = await call('A', 'GET', '/api/admin/overview?panel=admin');
   check('dashboard lists students who may need help', ov.status === 200 && Array.isArray(ov.data.at_risk) && ov.data.at_risk.length > 0 && ov.data.at_risk.every(x => x.missed > 0 || x.quiz_pct < 50));
   check('dashboard lists work due soon with hand-in counts', Array.isArray(ov.data.upcoming) && ov.data.upcoming.length > 0 && ov.data.upcoming.every(u => u.done <= u.enrolled));
@@ -862,10 +864,10 @@ check('sample data adds hand-ins, marks, quiz tries and sign-ins', r.data.counts
   const tv = await call('T5', 'GET', '/api/admin/overview?panel=admin');
   check('tutor cannot read the admin dashboard', tv.status === 401 || tv.status === 403); }
 const sd = r.data;
-check('sample people are in the database', (await q("select count(*)::int n from profiles where email like '%@sample.eduflex.test'")).rows[0].n === 42 && (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample + 42);
-check('every sample course has tutorials, work, a quiz and class links', (await q("select count(*)::int n from courses c where c.trimester = 'T1 2027 (sample)' and (select count(*) from tutorials where course_id=c.id) = 3 and (select count(*) from assignments where course_id=c.id) = 2 and (select count(*) from quizzes where course_id=c.id) = 1 and (select count(*) from materials where course_id=c.id and link_url is not null) = 3 and exists (select 1 from course_instructors where course_id=c.id)")).rows[0].n === 9);
-check('every sample quiz question has a right answer', (await q("select count(*)::int n from quiz_questions qq where qq.quiz_id in (select id from quizzes where course_id in (select id from courses where trimester='T1 2027 (sample)')) and exists (select 1 from quiz_answer_keys k where k.question_id = qq.id)")).rows[0].n === 27);
-check('sample students are in four courses each', (await q("select count(*)::int n from (select student_id from enrolments where course_id in (select id from courses where trimester='T1 2027 (sample)') group by student_id having count(*) = 4) x")).rows[0].n === 36);
+check('sample people are in the database', (await q("select count(*)::int n from profiles where email like '%@sample.eduflex.test'")).rows[0].n === 58 && (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample + 58);
+check('every sample course has 4 tutorials, 4 lectures, work, quizzes and class links', (await q("select count(*)::int n from courses c where c.trimester = 'T1 2027 (sample)' and (select count(*) from tutorials where course_id=c.id) = 4 and (select count(*) from assignments where course_id=c.id) = 2 and (select count(*) from quizzes where course_id=c.id) between 1 and 2 and (select count(*) from materials where course_id=c.id and link_url is not null) = 7 and (select count(*) from materials where course_id=c.id and title like 'Lecture %') = 4 and exists (select 1 from course_instructors where course_id=c.id)")).rows[0].n === 17);
+check('every sample quiz question has a right answer', (await q("select count(*)::int n from quiz_questions qq where qq.quiz_id in (select id from quizzes where course_id in (select id from courses where trimester='T1 2027 (sample)')) and exists (select 1 from quiz_answer_keys k join quiz_options o on o.id = k.correct_option_id and o.position = 1 where k.question_id = qq.id)")).rows[0].n === 69);
+check('sample students are in five courses each', (await q("select count(*)::int n from (select student_id from enrolments where course_id in (select id from courses where trimester='T1 2027 (sample)') group by student_id having count(*) = 5) x")).rows[0].n === 48);
 const sStu = sd.accounts.find(a => a.role === 'student'), sTut = sd.accounts.find(a => a.role === 'tutor');
 r = await call('SS', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
 check('a sample student can sign in with the password from the list', r.status === 200);
@@ -874,9 +876,9 @@ check('a sample tutor can sign in with the password from the list', r.status ===
 r = await call('A', 'POST', '/api/admin/sample-data?panel=admin');
 check('sample data cannot be loaded twice', r.status === 409);
 r = await call('A', 'GET', '/api/admin/sample-data?panel=admin');
-check('sample data shows as loaded', r.data.loaded === true && r.data.people === 42 && r.data.courses === 9);
+check('sample data shows as loaded', r.data.loaded === true && r.data.people === 58 && r.data.courses === 17);
 r = await call('A', 'POST', '/api/admin/sample-data/remove?panel=admin');
-check('admin removes sample data', r.status === 200 && r.data.courses === 9 && r.data.people === 42);
+check('admin removes sample data', r.status === 200 && r.data.courses === 17 && r.data.people === 58);
 check('removal leaves the real data alone', (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample && (await q("select count(*)::int n from courses where trimester = 'T1 2027 (sample)'")).rows[0].n === 0);
 check('removal clears sample sign-ins', (await q("select count(*)::int n from login_attempts where email like '%@sample.eduflex.test'")).rows[0].n === 0);
 r = await call('SS2', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });

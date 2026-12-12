@@ -15,7 +15,7 @@
     if (!(await requireSignIn(['home']))) return;
     await refresh();
     $('#load').addEventListener('click', async () => {
-      if (!confirm('Add about 42 sample accounts and 9 sample courses to EduFlex? You can remove them again with one button.')) return;
+      if (!confirm('Add 58 sample accounts (10 tutors, 48 students) and 17 sample courses to EduFlex? You can remove them again with one button.')) return;
       const b = $('#load'); b.disabled = true; b.textContent = 'Adding… this takes about half a minute';
       const r = await api('/api/admin/sample-data', {});
       b.disabled = false; b.textContent = 'Add the sample data';
