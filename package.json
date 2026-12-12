@@ -10,7 +10,7 @@
   "scripts": {
     "migrate": "node scripts/migrate.js",
     "start": "node server.js",
-    "build": "node scripts/bundle.js && node scripts/migrate.js"
+    "build": "node scripts/bundle.js && node scripts/migrate.js && node scripts/seed-sample.js"
   },
   "dependencies": {
     "@vercel/blob": "2.9.0",

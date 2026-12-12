@@ -874,6 +874,13 @@ check('a sample student can sign in with the password from the list', r.status =
 r = await call('ST', 'POST', '/api/auth/sign-in', { email: sTut.email, password: sTut.password, panel: 'site' });
 check('a sample tutor can sign in with the password from the list', r.status === 200);
 r = await call('A', 'POST', '/api/admin/sample-data?panel=admin');
+{ const pw2 = await call('A', 'POST', '/api/admin/sample-data/passwords?panel=admin', {});
+  check('admin can make new passwords for all sample accounts', pw2.status === 200 && pw2.data.accounts.length === 58 && pw2.data.accounts.every(a => a.password.length >= 12));
+  const st2 = pw2.data.accounts.find(a => a.role === 'student');
+  const sg = await call('s2new', 'POST', '/api/auth/sign-in', { email: st2.email, password: st2.password, panel: 'site' });
+  check('a sample student can sign in with the new password', sg.status === 200);
+  const bad = await call('S5', 'POST', '/api/admin/sample-data/passwords', {});
+  check('a student cannot reset sample passwords', bad.status === 401 || bad.status === 403); }
 check('sample data cannot be loaded twice', r.status === 409);
 r = await call('A', 'GET', '/api/admin/sample-data?panel=admin');
 check('sample data shows as loaded', r.data.loaded === true && r.data.people === 58 && r.data.courses === 17);
@@ -883,6 +890,15 @@ check('removal leaves the real data alone', (await q('select count(*)::int n fro
 check('removal clears sample sign-ins', (await q("select count(*)::int n from login_attempts where email like '%@sample.eduflex.test'")).rows[0].n === 0);
 r = await call('SS2', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
 check('a removed sample account cannot sign in', r.status !== 200);
+{ const { seedOnce } = await import('./app/scripts/seed-sample.js');
+  const { getPool } = await import('./app/lib/db.js');
+  const first = await seedOnce(getPool());
+  const c1 = (await q("select (select count(*) from courses where trimester='T1 2027 (sample)')::int c, (select count(*) from tutorials t join courses c on c.id=t.course_id where c.trimester='T1 2027 (sample)')::int t, (select count(*) from materials m join courses c on c.id=m.course_id where c.trimester='T1 2027 (sample)' and m.title like 'Lecture %')::int l")).rows[0];
+  check('deploy step fills an empty site with sample courses, tutorials and lectures', first.startsWith('added') && c1.c === 17 && c1.t === 68 && c1.l === 68);
+  const second = await seedOnce(getPool());
+  check('deploy step adds sample data only once', second.startsWith('already') && (await q("select count(*)::int n from courses where trimester='T1 2027 (sample)'")).rows[0].n === 17);
+  await call('A', 'POST', '/api/admin/sample-data/remove?panel=admin', {});
+  check('after removing, the next deploy does not add it back', (await seedOnce(getPool())).startsWith('already') && (await q("select count(*)::int n from courses where trimester='T1 2027 (sample)'")).rows[0].n === 0); }
 for (const p of ['/admin/sample.html', '/assets/admin-sample.js']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }
 
 // ===== Calendar =====
