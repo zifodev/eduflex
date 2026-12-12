@@ -14,7 +14,7 @@ export async function seedOnce(pool) {
   const s = { user_id: admin.id, aal: 'aal2' };
   if (!(await marker('sample_autoload'))) {
     const { counts } = await loadSampleData(s);
-    await mark('sample_autoload'); await marker('sample_autoload_real'); await mark('sample_autoload_real'); await marker('sample_autoload_portal'); await mark('sample_autoload_portal'); await marker('sample_autoload_fill'); await mark('sample_autoload_fill');
+    await mark('sample_autoload'); await marker('sample_autoload_real'); await mark('sample_autoload_real'); await marker('sample_autoload_portal'); await mark('sample_autoload_portal'); await marker('sample_autoload_fill2'); await mark('sample_autoload_fill2');
     return 'added ' + JSON.stringify(counts);
   }
   // Sites filled by an earlier version: add the newer parts once, if the sample courses are still there.
@@ -22,7 +22,7 @@ export async function seedOnce(pool) {
   const done = [];
   if (c.n && !(await marker('sample_autoload_real'))) { done.push('real accounts linked ' + JSON.stringify(await linkRealAccounts(s))); await mark('sample_autoload_real'); }
   if (c.n && !(await marker('sample_autoload_portal'))) { done.push('portal added ' + JSON.stringify(await addSamplePortal(s))); await mark('sample_autoload_portal'); }
-  if (c.n && !(await marker('sample_autoload_fill'))) { done.push('empty real courses filled ' + JSON.stringify(await fillEmptyCourses(s))); await mark('sample_autoload_fill'); }
+  if (c.n && !(await marker('sample_autoload_fill2'))) { done.push('empty real courses filled ' + JSON.stringify(await fillEmptyCourses(s))); await mark('sample_autoload_fill2'); }
   return done.length ? 'already added once; ' + done.join('; ') : 'already added once, skipping';
 }
 
