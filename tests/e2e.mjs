@@ -40,6 +40,19 @@ async function call(jar, method, path, body) {
   for (const c of sc) { const [kv] = c.split(';'); const [k, v] = kv.split('='); const m = Object.fromEntries((jars[jar] || '').split('; ').filter(Boolean).map(x => x.split('='))); if (v) m[k] = v; else delete m[k]; jars[jar] = Object.entries(m).map(([a, b]) => `${a}=${b}`).join('; '); }
   return { status: r.status, data: await r.json().catch(() => null) };
 }
+
+async function asStudentCannotInsert() {
+  const sid = (await q("select id from profiles where role = 'student' limit 1")).rows[0].id;
+  try {
+    await db.transaction(async tx => {
+      await tx.query("select set_config('app.user_id', $1, true), set_config('app.aal', 'aal1', true)", [sid]);
+      await tx.query('set local role eduflex_app');
+      await tx.query("insert into announcements (title, body) values ('x', 'y')");
+      throw new Error('inserted');
+    });
+  } catch (e) { return e.message !== 'inserted'; }
+  return false;
+}
 const q = (s, p) => db.query(s, p);
 // The user would do this in the Neon SQL editor with their own passwords; here made-up local values.
 const pw = { admin: 'LocalAdmin' + '0001', tutor: 'LocalTutor' + '0002', student: 'LocalStud' + '00003' };
@@ -869,6 +882,25 @@ check('every sample course has 4 tutorials, 4 lectures, work, quizzes and class 
 check('every sample quiz question has a right answer', (await q("select count(*)::int n from quiz_questions qq where qq.quiz_id in (select id from quizzes where course_id in (select id from courses where trimester='T1 2027 (sample)')) and exists (select 1 from quiz_answer_keys k join quiz_options o on o.id = k.correct_option_id and o.position = 1 where k.question_id = qq.id)")).rows[0].n === 69);
 check('sample students are in five courses each', (await q("select count(*)::int n from (select student_id from enrolments where course_id in (select id from courses where trimester='T1 2027 (sample)') and student_id in (select id from profiles where email like '%@sample.eduflex.test') group by student_id having count(*) = 5) x")).rows[0].n === 48);
 check('real students and tutors are put into sample courses too', (await q("select count(*)::int n from profiles p where p.role = 'student' and p.is_active and p.email not like '%@sample.eduflex.test' and (select count(*) from enrolments e join courses c on c.id = e.course_id where e.student_id = p.id and c.trimester = 'T1 2027 (sample)') <> 5")).rows[0].n === 0 && (await q("select count(*)::int n from profiles p where p.role = 'instructor' and p.is_active and p.email not like '%@sample.eduflex.test' and not exists (select 1 from course_instructors ci join courses c on c.id = ci.course_id where ci.instructor_id = p.id and c.trimester = 'T1 2027 (sample)')")).rows[0].n === 0);
+{ const pp = await call('S5', 'GET', '/api/portal');
+  check('portal home shows sample announcements meant for students', pp.status === 200 && pp.data.announcements.length >= 4 && pp.data.announcements.every(n => n.audience !== 'tutors'));
+  console.log('DEBUG consult', JSON.stringify(pp.data.consultations.slice(0,2)), pp.data.due_soon, JSON.stringify((await q("select count(*)::int n from consultations")).rows));
+check('portal home shows the student\'s own tutors\' consultation times', pp.data.consultations.length >= 1 && pp.data.consultations.every(c => c.link_url.startsWith('https://')) && typeof pp.data.due_soon === 'number');
+  const tp = await call('T5', 'GET', '/api/portal');
+  check('tutors see tutor announcements but not student-only ones', tp.status === 200 && tp.data.announcements.some(n => n.audience === 'tutors') && tp.data.announcements.every(n => n.audience !== 'students'));
+  check('portal needs a sign-in', (await call('nobody', 'GET', '/api/portal')).status === 401);
+  const na = await call('A', 'POST', '/api/admin/announcements?panel=admin', { title: 'Test notice', body: 'Hello everyone', audience: 'everyone' });
+  check('admin posts an announcement', na.status === 200 && (await call('S5', 'GET', '/api/portal')).data.announcements[0].title === 'Test notice');
+  check('a student cannot post announcements', [401, 403].includes((await call('S5', 'POST', '/api/admin/announcements', { title: 'x', body: 'y' })).status));
+  check('a student cannot write announcements straight to the database', await asStudentCannotInsert());
+  check('admin removes the announcement', (await call('A', 'POST', '/api/admin/announcements/delete?panel=admin', { id: na.data.id })).status === 200);
+  const tl = await call('A', 'GET', '/api/admin/consultations?panel=admin');
+  const bad = await call('A', 'POST', '/api/admin/consultations?panel=admin', { tutor_id: tl.data.tutors[0].id, day_name: 'Monday', starts_at: '11:00', ends_at: '10:00', link_url: 'https://x.example.com' });
+  check('consultation end must be after start', bad.status === 400);
+  const http = await call('A', 'POST', '/api/admin/consultations?panel=admin', { tutor_id: tl.data.tutors[0].id, day_name: 'Monday', starts_at: '10:00', ends_at: '11:00', link_url: 'javascript:alert(1)' });
+  check('consultation link must be https', http.status === 400);
+  const ok = await call('A', 'POST', '/api/admin/consultations?panel=admin', { tutor_id: tl.data.tutors[0].id, day_name: 'Monday', starts_at: '10:00', ends_at: '11:00', link_url: 'https://meet.example.com/x' });
+  check('admin adds and removes a consultation time', ok.status === 200 && (await call('A', 'POST', '/api/admin/consultations/delete?panel=admin', { id: ok.data.id })).status === 200); }
 const sStu = sd.accounts.find(a => a.role === 'student'), sTut = sd.accounts.find(a => a.role === 'tutor');
 r = await call('SS', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
 check('a sample student can sign in with the password from the list', r.status === 200);
@@ -888,6 +920,7 @@ check('sample data shows as loaded', r.data.loaded === true && r.data.people ===
 r = await call('A', 'POST', '/api/admin/sample-data/remove?panel=admin');
 check('admin removes sample data', r.status === 200 && r.data.courses === 17 && r.data.people === 58);
 check('removal leaves the real data alone', (await q('select count(*)::int n from profiles')).rows[0].n === beforeSample && (await q("select count(*)::int n from courses where trimester = 'T1 2027 (sample)'")).rows[0].n === 0);
+check('removal clears sample announcements', (await q('select count(*)::int n from announcements where is_sample')).rows[0].n === 0);
 check('removal clears sample sign-ins', (await q("select count(*)::int n from login_attempts where email like '%@sample.eduflex.test'")).rows[0].n === 0);
 r = await call('SS2', 'POST', '/api/auth/sign-in', { email: sStu.email, password: sStu.password, panel: 'site' });
 check('a removed sample account cannot sign in', r.status !== 200);
@@ -900,7 +933,7 @@ check('a removed sample account cannot sign in', r.status !== 200);
   check('deploy step adds sample data only once', second.startsWith('already') && (await q("select count(*)::int n from courses where trimester='T1 2027 (sample)'")).rows[0].n === 17);
   await call('A', 'POST', '/api/admin/sample-data/remove?panel=admin', {});
   check('after removing, the next deploy does not add it back', (await seedOnce(getPool())).startsWith('already') && (await q("select count(*)::int n from courses where trimester='T1 2027 (sample)'")).rows[0].n === 0); }
-for (const p of ['/admin/sample.html', '/assets/admin-sample.js']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }
+for (const p of ['/admin/sample.html', '/assets/admin-sample.js', '/portal.html', '/assets/portal.js', '/assets/portal.css', '/admin/announcements.html', '/assets/admin-announcements.js']) { const x = await fetch(base + p); check('page ' + p, x.status === 200); }
 
 // ===== Calendar =====
 const calMonth = new Date().toISOString().slice(0, 7);

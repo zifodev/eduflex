@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home – EduFlex E-Learning Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body data-page="portal">
+<header class="top"><a class="brand" href="/portal.html">EduFlex</a><nav class="adminnav" aria-label="Your account"><a href="/home.html">My courses</a><a href="/change-password.html">Change password</a><button id="signout" class="quiet" type="button">Sign out</button></nav></header>
+<main>
+  <h1 class="portal-title" id="t">EduFlex E-Learning Portal</h1>
+  <div id="msg" class="msg" role="status" tabindex="-1"></div>
+  <section class="sheet wide portal" aria-labelledby="t">
+
+    <section class="pblock" aria-labelledby="annH">
+      <h2 class="mbanner" id="annH">Announcements</h2>
+      <div id="announcements" class="notices" aria-live="polite"><p class="soft">Loading…</p></div>
+    </section>
+
+    <section class="pblock" aria-labelledby="conH">
+      <h2 class="mbanner" id="conH">Online consultation appointment booking</h2>
+      <p id="conIntro">Your tutors are available for online consultation at the times below. At that time, click <b>Join</b> to start the consultation. Bring your questions about tutorials, assignments or quizzes.</p>
+      <div class="tablewrap"><table class="consult">
+        <caption>Online consultation times</caption>
+        <thead><tr><th scope="col">Tutor</th><th scope="col">Courses</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Meeting link</th></tr></thead>
+        <tbody id="consult"><tr><td colspan="5">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="pblock" aria-labelledby="qlH">
+      <h2 class="mbanner" id="qlH">Quick links</h2>
+      <div class="qlinks">
+        <a href="/home.html"><span aria-hidden="true">📊</span><b>Dashboard</b><small>Your calendar, courses and marks</small></a>
+        <a href="/home.html#cH"><span aria-hidden="true">📚</span><b>My courses</b><small>Tutorials, lectures, assignments and quizzes</small></a>
+        <a href="/home.html#calBox"><span aria-hidden="true">🗓️</span><b>Academic calendar</b><small>What is due and when</small></a>
+        <a href="/help.html"><span aria-hidden="true">❓</span><b>Help</b><small>How to use EduFlex</small></a>
+        <a href="/privacy.html"><span aria-hidden="true">🔒</span><b>Privacy</b><small>What we store and why</small></a>
+        <a href="/change-password.html"><span aria-hidden="true">🔑</span><b>Change password</b><small>Keep your account safe</small></a>
+      </div>
+    </section>
+  </section>
+</main>
+<footer>EduFlex, made by ICT301 Group 3 at KOI · <a href="/privacy.html">Privacy</a> · <a href="/help.html">Help</a></footer>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/portal.js" defer></script>
+</body>
+</html>

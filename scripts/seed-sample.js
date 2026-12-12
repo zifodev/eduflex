@@ -4,29 +4,25 @@
 // Sample accounts get random passwords nobody knows; the admin can give them new ones on the Sample data page.
 // Any problem here is logged and skipped, so it can never stop a deploy.
 import { getPool } from '../lib/db.js';
-import { loadSampleData, linkRealAccounts } from '../lib/sample-load.js';
+import { loadSampleData, linkRealAccounts, addSamplePortal } from '../lib/sample-load.js';
 
 export async function seedOnce(pool) {
-  await pool.query('create table if not exists private.sample_autoload (done_at timestamptz not null default now())');
-  const { rows: [m] } = await pool.query('select count(*)::int n from private.sample_autoload');
-  if (m.n) {
-    // Sites filled before real accounts were linked: link them once now, if the sample courses are still there.
-    await pool.query('create table if not exists private.sample_autoload_real (done_at timestamptz not null default now())');
-    const { rows: [r] } = await pool.query('select count(*)::int n from private.sample_autoload_real');
-    const { rows: [c] } = await pool.query("select count(*)::int n from courses where trimester = 'T1 2027 (sample)'");
-    const { rows: [a] } = await pool.query("select id from profiles where role = 'admin' order by created_at limit 1");
-    if (r.n || !c.n || !a) return 'already added once, skipping';
-    const linked = await linkRealAccounts({ user_id: a.id, aal: 'aal2' });
-    await pool.query('insert into private.sample_autoload_real default values');
-    return 'already added once; put real accounts into sample courses ' + JSON.stringify(linked);
-  }
+  const marker = async t => { await pool.query(`create table if not exists private.${t} (done_at timestamptz not null default now())`); return (await pool.query(`select count(*)::int n from private.${t}`)).rows[0].n > 0; };
+  const mark = t => pool.query(`insert into private.${t} default values`);
   const { rows: [admin] } = await pool.query("select id from profiles where role = 'admin' order by created_at limit 1");
   if (!admin) return 'no admin account yet, skipping';
-  const { counts } = await loadSampleData({ user_id: admin.id, aal: 'aal2' });
-  await pool.query('insert into private.sample_autoload default values');
-  await pool.query('create table if not exists private.sample_autoload_real (done_at timestamptz not null default now())');
-  await pool.query('insert into private.sample_autoload_real default values');
-  return 'added ' + JSON.stringify(counts);
+  const s = { user_id: admin.id, aal: 'aal2' };
+  if (!(await marker('sample_autoload'))) {
+    const { counts } = await loadSampleData(s);
+    await mark('sample_autoload'); await marker('sample_autoload_real'); await mark('sample_autoload_real'); await marker('sample_autoload_portal'); await mark('sample_autoload_portal');
+    return 'added ' + JSON.stringify(counts);
+  }
+  // Sites filled by an earlier version: add the newer parts once, if the sample courses are still there.
+  const { rows: [c] } = await pool.query("select count(*)::int n from courses where trimester = 'T1 2027 (sample)'");
+  const done = [];
+  if (c.n && !(await marker('sample_autoload_real'))) { done.push('real accounts linked ' + JSON.stringify(await linkRealAccounts(s))); await mark('sample_autoload_real'); }
+  if (c.n && !(await marker('sample_autoload_portal'))) { done.push('portal added ' + JSON.stringify(await addSamplePortal(s))); await mark('sample_autoload_portal'); }
+  return done.length ? 'already added once; ' + done.join('; ') : 'already added once, skipping';
 }
 
 if ((process.argv[1] || '').endsWith('seed-sample.js')) {

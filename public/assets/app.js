@@ -30,6 +30,38 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
   }
 })();
 
+// Student and tutor pages: a portal-style top bar (Home, Dashboard, My courses, Calendar, Help), a bell showing
+// how many things need doing soon, and an account menu with the person's initials.
+(() => {
+  const header = document.querySelector('body:not(.admin) header.top');
+  if (panel !== 'site' || !header || !header.querySelector('#signout')) return;
+  const p = location.pathname, h = location.hash;
+  const item = (href, label, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}>${label}</a>`;
+  header.classList.add('portalbar');
+  header.innerHTML = `<a class="brand" href="/portal.html">EduFlex</a>
+    <nav class="mnav" aria-label="Main menu">${item('/portal.html', 'Home', p === '/portal.html')}${item('/home.html', 'Dashboard', p === '/home.html' && !h)}${item('/home.html#cH', 'My courses', /course|tutorial|assignment|quiz|gradebook/.test(p))}${item('/home.html#calBox', 'Calendar', false)}${item('/help.html', 'Help', false)}${item('/privacy.html', 'Privacy', false)}</nav>
+    <div class="tools">
+      <a class="bell" href="/home.html#upH" aria-label="Things to do soon"><span aria-hidden="true">🔔</span><b class="badge" hidden></b></a>
+      <div class="me"><button class="avatar mebtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"></button>
+        <div class="memenu" hidden><p><b data-name></b><span class="merole"></span></p><a href="/change-password.html">Change password</a><a href="/privacy.html">Privacy</a><button id="signout" class="quiet" type="button">Sign out</button></div></div>
+    </div>`;
+  const btn = header.querySelector('.mebtn'), menu = header.querySelector('.memenu');
+  const open = on => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(menu.hidden); });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+  const fab = document.createElement('a'); fab.className = 'fabhelp'; fab.href = '/help.html'; fab.setAttribute('aria-label', 'Help'); fab.textContent = '?'; document.body.append(fab);
+  window.portalData = api('/api/portal');
+  window.portalData.then(r => {
+    if (!r.ok) return;
+    const n = r.data.due_soon, b = header.querySelector('.badge'), bell = header.querySelector('.bell');
+    header.querySelector('.merole').textContent = r.data.role === 'tutor' ? 'Tutor' : 'Student';
+    if (n > 0) { b.hidden = false; b.textContent = n > 99 ? '99+' : n; }
+    bell.setAttribute('aria-label', r.data.role === 'tutor' ? `${n} hand-ins waiting to be marked` : `${n} things due in the next 7 days`);
+    bell.title = bell.getAttribute('aria-label');
+  });
+})();
+
 document.querySelectorAll('body:not(.admin) header.top nav a').forEach(a => {
   if (a.getAttribute('href') === location.pathname) a.setAttribute('aria-current', 'page');
 });
@@ -43,6 +75,7 @@ document.querySelectorAll('body:not(.admin) header.top nav a').forEach(a => {
   nav.innerHTML = `<p class="mg">Overview</p>${link('/admin/home.html', '🏠', 'Dashboard')}
     <p class="mg">People</p>${link('/admin/people.html?role=student', '🎓', 'Students')}${link('/admin/people.html?role=tutor', '🧑‍🏫', 'Tutors')}
     <p class="mg">Teaching</p>${link('/admin/courses.html', '📚', 'Courses')}${link('/admin/content.html?type=tutorial', '🧭', 'Tutorials')}${link('/admin/content.html?type=assignment', '📝', 'Assignments')}${link('/admin/content.html?type=quiz', '✅', 'Quizzes')}
+    <p class="mg">Portal</p>${link('/admin/announcements.html', '📣', 'Announcements')}
     <p class="mg">Account</p>${link('/admin/sample.html', '🎭', 'Sample data')}${link('/admin/change-password.html', '🔑', 'Change password')}<button id="signout" class="quiet" type="button">Sign out</button>`;
   const here = location.pathname + location.search;
   nav.querySelectorAll('a').forEach(a => {

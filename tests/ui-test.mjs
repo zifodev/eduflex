@@ -223,7 +223,7 @@ check('no script errors on course page', errors.length === 0 || (console.log(err
   }
   async function openSite(file, query, sc, wait = 900) {
     let html = fs.readFileSync('./app/public/' + file, 'utf8').replace(/<link[^>]*>/g, '');
-    for (const js of ['app.js', 'tutorials.js', 'assignments.js', 'quizzes.js']) html = html.replace(`<script src="/assets/${js}" defer></script>`, `<script>${fs.readFileSync('./app/public/assets/' + js, 'utf8')}</script>`);
+    for (const js of ['app.js', 'tutorials.js', 'assignments.js', 'quizzes.js', 'portal.js']) html = html.replace(`<script src="/assets/${js}" defer></script>`, `<script>${fs.readFileSync('./app/public/assets/' + js, 'utf8')}</script>`);
     const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/navigation/i.test(e.message)) errs.push(e.message); });
     const dom = new JSDOM(html, { url: `${base}/${file}${query}`, runScripts: 'dangerously', virtualConsole: vc, beforeParse(w2) {
       w2.fetch = (p, o = {}) => fetch(new URL(p, base), { ...o, headers: { ...(o.headers || {}), cookie: sc } });
@@ -448,8 +448,12 @@ check('no script errors on course page', errors.length === 0 || (console.log(err
     check('help page has student, tutor and admin sections', d8.querySelectorAll('.help details').length >= 10 && d8.querySelector('.skip')?.getAttribute('href') === '#main' && d8.querySelector('link[rel=icon]'));
     check('no script errors on the help page', e8.length === 0 || (console.log(e8), false));
     ({ d6: d8, errs: e8 } = await openSite('home.html', '', stuC));
-    const navLinks = [...d8.querySelectorAll('header.top nav a')].map(a => a.textContent);
-    check('student nav has Help before Change password', navLinks.indexOf('Help') > -1 && navLinks.indexOf('Help') < navLinks.indexOf('Change password'));
+    const navLinks = [...d8.querySelectorAll('header.top .mnav a')].map(a => a.textContent);
+    check('student top bar has Home, Dashboard, My courses and Help', ['Home', 'Dashboard', 'My courses', 'Help'].every(t => navLinks.includes(t)));
+    check('student account menu has Change password and Sign out', !!d8.querySelector('header.top .memenu a[href="/change-password.html"]') && !!d8.querySelector('header.top .memenu #signout'));
+    ({ d6: d8, errs: e8 } = await openSite('portal.html', '', stuC, 1500));
+    check('portal home shows announcements and consultation times', d8.querySelector('#announcements .notice, #announcements .soft') && !!d8.querySelector('.mbanner') && !!d8.querySelector('#consult') && !d8.querySelector('#consult').textContent.includes('Loading'));
+    check('no script errors on the portal home page', e8.length === 0 || (console.log(e8), false));
     ({ d6: d8, errs: e8 } = await openSite('404.html', '', '', 300));
     check('not-found page links to sign-in', d8.querySelector('a.button')?.getAttribute('href') === '/' && e8.length === 0);
     const ah = await open('home.html'); await sleep(400);

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcements: EduFlex admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/admin-shell.css">
+</head>
+<body data-page="announcements" class="admin">
+<header class="top"><a class="brand" href="/admin/home.html">EduFlex <small>Admin panel</small></a>
+<nav class="adminnav" aria-label="Admin panel">
+  <a href="/admin/home.html" >Dashboard</a>
+  <a href="/admin/people.html">People</a>
+  <a href="/admin/courses.html">Courses</a>
+  <a href="/admin/change-password.html">Change password</a>
+  <button id="signout" class="quiet" type="button">Sign out</button>
+</nav></header>
+<main>
+  <section class="sheet wide" aria-labelledby="t">
+    <h1 id="t">Announcements and consultations</h1>
+    <p class="lead">What students and tutors see on the EduFlex home page: your announcements, and each tutor's weekly online consultation time.</p>
+    <div id="msg" class="msg" role="status" tabindex="-1"></div>
+
+    <div class="cols">
+      <section class="card" aria-labelledby="newH">
+        <h2 id="newH">Post an announcement</h2>
+        <form id="annForm" class="stack">
+          <label>Title<input name="title" required maxlength="160" autocomplete="off"></label>
+          <label>Who should see it
+            <select name="audience"><option value="everyone">Everyone</option><option value="students">Students only</option><option value="tutors">Tutors only</option></select></label>
+          <label>Message<textarea name="body" required maxlength="4000" rows="5"></textarea></label>
+          <button type="submit">Post announcement</button>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="conNewH">
+        <h2 id="conNewH">Add a consultation time</h2>
+        <form id="conForm" class="stack">
+          <label>Tutor<select name="tutor_id" id="tutorPick" required><option value="">Choose a tutor…</option></select></label>
+          <label>Day<select name="day_name"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>
+          <div class="row2"><label>Starts<input type="time" name="starts_at" required value="10:00"></label><label>Ends<input type="time" name="ends_at" required value="11:00"></label></div>
+          <label>Meeting link<span class="hint">Zoom, Teams or Google Meet link, starting with https://</span><input name="link_url" type="url" required maxlength="500" placeholder="https://"></label>
+          <button type="submit">Add time</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="listH">
+      <h2 id="listH">Posted announcements</h2>
+      <ul id="annList" class="adminlist"><li class="soft">Loading…</li></ul>
+    </section>
+    <section class="card" aria-labelledby="conH">
+      <h2 id="conH">Consultation times</h2>
+      <div class="tablewrap"><table class="mini"><thead><tr><th>Tutor</th><th>Day</th><th>Time</th><th>Link</th><th><span class="visually-hidden">Remove</span></th></tr></thead><tbody id="conList"></tbody></table></div>
+    </section>
+  </section>
+</main>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+<script src="/assets/admin-announcements.js" defer></script>
+</body>
+</html>
